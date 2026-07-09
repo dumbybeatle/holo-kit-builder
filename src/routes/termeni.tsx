@@ -1,0 +1,55 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPage } from "@/components/layout/LegalPage";
+import { COMPANY } from "@/lib/shopify";
+
+export const Route = createFileRoute("/termeni")({
+  component: Page,
+  head: () => ({
+    meta: [
+      { title: "Termeni si conditii — Restaurant Marketing Kit RO" },
+      { name: "description", content: "Termenii si conditiile de utilizare a site-ului si de cumparare a pachetului." },
+      { property: "og:title", content: "Termeni si conditii" },
+      { property: "og:url", content: "/termeni" },
+    ],
+    links: [{ rel: "canonical", href: "/termeni" }],
+  }),
+});
+
+function Page() {
+  return (
+    <LegalPage eyebrow="Legal" title="Termeni si conditii" updated="1 iulie 2026">
+      <p>Prezentul document reglementeaza utilizarea site-ului si conditiile de cumparare a produsului digital <strong>{COMPANY.brand}</strong>, comercializat de <strong>{COMPANY.name}</strong> (CUI {COMPANY.cui}, {COMPANY.regCom}), cu sediul in {COMPANY.address}.</p>
+
+      <h2>1. Obiect</h2>
+      <p>Vindem un pachet digital cu sabloane editabile (Canva si zip) pentru marketingul unitatilor HoReCa. Livrarea se face electronic, prin email, imediat dupa confirmarea platii.</p>
+
+      <h2>2. Comanda si plata</h2>
+      <p>Platile sunt procesate prin Shopify, care asigura procesarea securizata prin furnizori autorizati de plati (Stripe, PayPal etc.). Pretul afisat este final, cu TVA inclus. Factura fiscala se emite automat pe datele introduse la checkout.</p>
+
+      <h2>3. Livrare</h2>
+      <p>Produsul se livreaza electronic, la adresa de email introdusa la comanda, imediat dupa validarea platii (de regula in cateva minute). Daca dupa 2 ore nu ai primit email-ul, verifica spam si contacteaza-ne la {COMPANY.email}.</p>
+
+      <h2>4. Licenta de utilizare</h2>
+      <ul>
+        <li>Licenta este comerciala, personala si nelimitata in timp, pentru afacerea cumparatorului.</li>
+        <li>Fisierele pot fi editate si folosite pentru una sau mai multe locatii detinute de aceeasi firma.</li>
+        <li>Este interzisa revanzarea, redistribuirea publica sau incorporarea sabloanelor intr-un produs concurent.</li>
+      </ul>
+
+      <h2>5. Dreptul de renuntare (retur)</h2>
+      <p>Vezi detaliat in <a href="/retur">Politica de retur</a>. Pentru produsele digitale livrate imediat, dreptul legal de retragere de 14 zile inceteaza in momentul in care clientul a bifat acordul expres pentru inceperea livrarii (conform OUG 34/2014 si Directivei 2011/83/UE, art. 16 lit. m). Oferim totusi o garantie de satisfactie de 14 zile la aprecierea noastra, in conditiile din Politica de retur.</p>
+
+      <h2>6. Raspundere</h2>
+      <p>Rezultatele obtinute prin folosirea materialelor depind de contextul si efortul cumparatorului. Nu garantam un anumit numar de clienti sau o crestere concreta de vanzari.</p>
+
+      <h2>7. Modificari</h2>
+      <p>Ne rezervam dreptul de a modifica termenii. Modificarile intra in vigoare la publicarea pe site.</p>
+
+      <h2>8. Legea aplicabila</h2>
+      <p>Contractul este guvernat de legea romana. Litigiile se solutioneaza pe cale amiabila sau in fata instantelor competente din Romania. Vezi si <a href="/anpc">informatiile ANPC</a>.</p>
+
+      <h2>9. Contact</h2>
+      <p>{COMPANY.email} · {COMPANY.phone}</p>
+    </LegalPage>
+  );
+}
