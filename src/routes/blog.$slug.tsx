@@ -71,7 +71,7 @@ function Page() {
             </p>
           </FadeUp>
           <FadeUp delay={0.1} className="prose-invert mt-12 space-y-6 text-lg leading-relaxed text-cream/80">
-            {post.body.split("\n\n").map((para, i) => (
+            {post.body.split("\n\n").map((para: string, i: number) => (
               <p key={i} className="whitespace-pre-line">{para}</p>
             ))}
           </FadeUp>
