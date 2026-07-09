@@ -9,18 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermeniRouteImport } from './routes/termeni'
+import { Route as ReturRouteImport } from './routes/retur'
 import { Route as PreturiRouteImport } from './routes/preturi'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DespreRouteImport } from './routes/despre'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ConfidentialitateRouteImport } from './routes/confidentialitate'
 import { Route as CeIncludeRouteImport } from './routes/ce-include'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AnpcRouteImport } from './routes/anpc'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as ApiPublicLeadRouteImport } from './routes/api/public/lead'
 
+const TermeniRoute = TermeniRouteImport.update({
+  id: '/termeni',
+  path: '/termeni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturRoute = ReturRouteImport.update({
+  id: '/retur',
+  path: '/retur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreturiRoute = PreturiRouteImport.update({
   id: '/preturi',
   path: '/preturi',
@@ -41,9 +56,19 @@ const DemoRoute = DemoRouteImport.update({
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialitateRoute = ConfidentialitateRouteImport.update({
+  id: '/confidentialitate',
+  path: '/confidentialitate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CeIncludeRoute = CeIncludeRouteImport.update({
@@ -54,6 +79,11 @@ const CeIncludeRoute = CeIncludeRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnpcRoute = AnpcRouteImport.update({
+  id: '/anpc',
+  path: '/anpc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -79,26 +109,36 @@ const ApiPublicLeadRoute = ApiPublicLeadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anpc': typeof AnpcRoute
   '/blog': typeof BlogRouteWithChildren
   '/ce-include': typeof CeIncludeRoute
+  '/confidentialitate': typeof ConfidentialitateRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/demo': typeof DemoRoute
   '/despre': typeof DespreRoute
   '/faq': typeof FaqRoute
   '/preturi': typeof PreturiRoute
+  '/retur': typeof ReturRoute
+  '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anpc': typeof AnpcRoute
   '/blog': typeof BlogRouteWithChildren
   '/ce-include': typeof CeIncludeRoute
+  '/confidentialitate': typeof ConfidentialitateRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/demo': typeof DemoRoute
   '/despre': typeof DespreRoute
   '/faq': typeof FaqRoute
   '/preturi': typeof PreturiRoute
+  '/retur': typeof ReturRoute
+  '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
@@ -106,13 +146,18 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/anpc': typeof AnpcRoute
   '/blog': typeof BlogRouteWithChildren
   '/ce-include': typeof CeIncludeRoute
+  '/confidentialitate': typeof ConfidentialitateRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/demo': typeof DemoRoute
   '/despre': typeof DespreRoute
   '/faq': typeof FaqRoute
   '/preturi': typeof PreturiRoute
+  '/retur': typeof ReturRoute
+  '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
@@ -121,39 +166,54 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/anpc'
     | '/blog'
     | '/ce-include'
+    | '/confidentialitate'
     | '/contact'
+    | '/cookies'
     | '/demo'
     | '/despre'
     | '/faq'
     | '/preturi'
+    | '/retur'
+    | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
     | '/api/public/lead'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/anpc'
     | '/blog'
     | '/ce-include'
+    | '/confidentialitate'
     | '/contact'
+    | '/cookies'
     | '/demo'
     | '/despre'
     | '/faq'
     | '/preturi'
+    | '/retur'
+    | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
     | '/api/public/lead'
   id:
     | '__root__'
     | '/'
+    | '/anpc'
     | '/blog'
     | '/ce-include'
+    | '/confidentialitate'
     | '/contact'
+    | '/cookies'
     | '/demo'
     | '/despre'
     | '/faq'
     | '/preturi'
+    | '/retur'
+    | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
     | '/api/public/lead'
@@ -161,19 +221,38 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnpcRoute: typeof AnpcRoute
   BlogRoute: typeof BlogRouteWithChildren
   CeIncludeRoute: typeof CeIncludeRoute
+  ConfidentialitateRoute: typeof ConfidentialitateRoute
   ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
   DemoRoute: typeof DemoRoute
   DespreRoute: typeof DespreRoute
   FaqRoute: typeof FaqRoute
   PreturiRoute: typeof PreturiRoute
+  ReturRoute: typeof ReturRoute
+  TermeniRoute: typeof TermeniRoute
   ApiTtsRoute: typeof ApiTtsRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/termeni': {
+      id: '/termeni'
+      path: '/termeni'
+      fullPath: '/termeni'
+      preLoaderRoute: typeof TermeniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retur': {
+      id: '/retur'
+      path: '/retur'
+      fullPath: '/retur'
+      preLoaderRoute: typeof ReturRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/preturi': {
       id: '/preturi'
       path: '/preturi'
@@ -202,11 +281,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialitate': {
+      id: '/confidentialitate'
+      path: '/confidentialitate'
+      fullPath: '/confidentialitate'
+      preLoaderRoute: typeof ConfidentialitateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ce-include': {
@@ -221,6 +314,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anpc': {
+      id: '/anpc'
+      path: '/anpc'
+      fullPath: '/anpc'
+      preLoaderRoute: typeof AnpcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -266,13 +366,18 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnpcRoute: AnpcRoute,
   BlogRoute: BlogRouteWithChildren,
   CeIncludeRoute: CeIncludeRoute,
+  ConfidentialitateRoute: ConfidentialitateRoute,
   ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
   DemoRoute: DemoRoute,
   DespreRoute: DespreRoute,
   FaqRoute: FaqRoute,
   PreturiRoute: PreturiRoute,
+  ReturRoute: ReturRoute,
+  TermeniRoute: TermeniRoute,
   ApiTtsRoute: ApiTtsRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,
 }
