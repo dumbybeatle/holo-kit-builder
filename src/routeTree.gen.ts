@@ -9,14 +9,62 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PreturiRouteImport } from './routes/preturi'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as DespreRouteImport } from './routes/despre'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CeIncludeRouteImport } from './routes/ce-include'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as ApiPublicLeadRouteImport } from './routes/api/public/lead'
 
+const PreturiRoute = PreturiRouteImport.update({
+  id: '/preturi',
+  path: '/preturi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DespreRoute = DespreRouteImport.update({
+  id: '/despre',
+  path: '/despre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CeIncludeRoute = CeIncludeRouteImport.update({
+  id: '/ce-include',
+  path: '/ce-include',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
 } as any)
 const ApiTtsRoute = ApiTtsRouteImport.update({
   id: '/api/tts',
@@ -31,42 +79,163 @@ const ApiPublicLeadRoute = ApiPublicLeadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/ce-include': typeof CeIncludeRoute
+  '/contact': typeof ContactRoute
+  '/demo': typeof DemoRoute
+  '/despre': typeof DespreRoute
+  '/faq': typeof FaqRoute
+  '/preturi': typeof PreturiRoute
   '/api/tts': typeof ApiTtsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/ce-include': typeof CeIncludeRoute
+  '/contact': typeof ContactRoute
+  '/demo': typeof DemoRoute
+  '/despre': typeof DespreRoute
+  '/faq': typeof FaqRoute
+  '/preturi': typeof PreturiRoute
   '/api/tts': typeof ApiTtsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/ce-include': typeof CeIncludeRoute
+  '/contact': typeof ContactRoute
+  '/demo': typeof DemoRoute
+  '/despre': typeof DespreRoute
+  '/faq': typeof FaqRoute
+  '/preturi': typeof PreturiRoute
   '/api/tts': typeof ApiTtsRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/tts' | '/api/public/lead'
+  fullPaths:
+    | '/'
+    | '/blog'
+    | '/ce-include'
+    | '/contact'
+    | '/demo'
+    | '/despre'
+    | '/faq'
+    | '/preturi'
+    | '/api/tts'
+    | '/blog/$slug'
+    | '/api/public/lead'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/tts' | '/api/public/lead'
-  id: '__root__' | '/' | '/api/tts' | '/api/public/lead'
+  to:
+    | '/'
+    | '/blog'
+    | '/ce-include'
+    | '/contact'
+    | '/demo'
+    | '/despre'
+    | '/faq'
+    | '/preturi'
+    | '/api/tts'
+    | '/blog/$slug'
+    | '/api/public/lead'
+  id:
+    | '__root__'
+    | '/'
+    | '/blog'
+    | '/ce-include'
+    | '/contact'
+    | '/demo'
+    | '/despre'
+    | '/faq'
+    | '/preturi'
+    | '/api/tts'
+    | '/blog/$slug'
+    | '/api/public/lead'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogRoute: typeof BlogRouteWithChildren
+  CeIncludeRoute: typeof CeIncludeRoute
+  ContactRoute: typeof ContactRoute
+  DemoRoute: typeof DemoRoute
+  DespreRoute: typeof DespreRoute
+  FaqRoute: typeof FaqRoute
+  PreturiRoute: typeof PreturiRoute
   ApiTtsRoute: typeof ApiTtsRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/preturi': {
+      id: '/preturi'
+      path: '/preturi'
+      fullPath: '/preturi'
+      preLoaderRoute: typeof PreturiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/despre': {
+      id: '/despre'
+      path: '/despre'
+      fullPath: '/despre'
+      preLoaderRoute: typeof DespreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce-include': {
+      id: '/ce-include'
+      path: '/ce-include'
+      fullPath: '/ce-include'
+      preLoaderRoute: typeof CeIncludeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
     }
     '/api/tts': {
       id: '/api/tts'
@@ -85,8 +254,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogRoute: BlogRouteWithChildren,
+  CeIncludeRoute: CeIncludeRoute,
+  ContactRoute: ContactRoute,
+  DemoRoute: DemoRoute,
+  DespreRoute: DespreRoute,
+  FaqRoute: FaqRoute,
+  PreturiRoute: PreturiRoute,
   ApiTtsRoute: ApiTtsRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,
 }
