@@ -1,24 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "@/components/layout/PageShell";
+import { Hero } from "@/components/sections/Hero";
+import { SocialProof } from "@/components/sections/SocialProof";
+import { Stats } from "@/components/sections/Stats";
+import { ProblemSolution } from "@/components/sections/ProblemSolution";
+import { Bento } from "@/components/sections/Bento";
+import { MarqueeGallery } from "@/components/sections/Marquee";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { TestimonialsAudio } from "@/components/sections/TestimonialsAudio";
+import { ReviewsWritten } from "@/components/sections/ReviewsWritten";
+import { Pricing } from "@/components/sections/Pricing";
+import { RoiCalculator } from "@/components/sections/RoiCalculator";
+import { TrustBar } from "@/components/sections/TrustBar";
+import { FAQ } from "@/components/sections/FAQ";
+import { FinalCTA } from "@/components/sections/FinalCTA";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: HomePage,
+  head: () => ({
+    meta: [
+      { title: "Restaurant Marketing Kit România — 1.000+ șabloane Canva pentru HoReCa" },
+      { name: "description", content: "50 modele meniuri, 365 postări, flyere, calendar marketing și AI Prompt Pack. Un an întreg de materiale pentru restaurantul tău. Livrare instant, de la 199 lei." },
+      { property: "og:title", content: "Un an întreg de marketing pentru restaurantul tău" },
+      { property: "og:description", content: "Peste 1.000 de fișiere editabile în Canva pentru restaurante, cafenele, baruri și pizzerii din România." },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <PageShell>
+      <Hero />
+      <SocialProof />
+      <Stats />
+      <ProblemSolution />
+      <Bento />
+      <MarqueeGallery />
+      <HowItWorks />
+      <TestimonialsAudio />
+      <ReviewsWritten />
+      <Pricing />
+      <RoiCalculator />
+      <TrustBar />
+      <FAQ />
+      <FinalCTA />
+    </PageShell>
   );
 }
