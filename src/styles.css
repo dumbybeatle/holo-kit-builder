@@ -150,6 +150,10 @@
   font-family: var(--font-display);
 }
 
+@utility font-condensed {
+  font-family: var(--font-condensed);
+}
+
 @utility font-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
