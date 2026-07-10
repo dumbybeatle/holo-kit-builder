@@ -42,9 +42,11 @@
   --color-gold-deep: var(--gold-deep);
   --color-carbon: var(--carbon);
   --color-ink: var(--ink);
+  --color-cream-warm: #ede4c9;
   --color-cream: var(--cream);
 
   --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-condensed: "Antonio", "Barlow Condensed", ui-sans-serif, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Space Grotesk", ui-monospace, monospace;
 
@@ -58,9 +60,9 @@
 :root {
   --radius: 0.75rem;
 
-  --ink: #0b0b0c;
-  --carbon: #141416;
-  --cream: #f5f1e8;
+  --ink: #0a0a0a;
+  --carbon: #111111;
+  --cream: #ede4c9;
   --gold: #d4af6a;
   --gold-soft: #f0d9a8;
   --gold-deep: #b8894a;
