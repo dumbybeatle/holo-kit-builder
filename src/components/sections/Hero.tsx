@@ -1,124 +1,130 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { SplitText } from "@/components/motion/SplitText";
-import { Sparkles, Download, ShieldCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import heroMenu from "@/assets/hero-menu.jpg";
+import { Award, Sparkles, ShieldCheck, Star, Flame } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="grain relative overflow-hidden pb-24 pt-16 lg:pb-32 lg:pt-24">
-      {/* Radial gold glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(1000px 500px at 50% 0%, color-mix(in oklab, var(--gold) 12%, transparent) 0%, transparent 60%)",
-        }}
-      />
+    <section className="relative overflow-hidden bg-ink pb-20 pt-16 lg:pb-32 lg:pt-24">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-16">
+        {/* Left column — editorial copy */}
+        <div className="relative z-10 max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/50"
+          >
+            <span className="h-px w-8 bg-cream/30" />
+            Ediția 2026 · România
+          </motion.div>
 
-      <div className="relative mx-auto max-w-6xl px-6 text-center lg:px-10">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="font-condensed text-[15vw] font-medium uppercase leading-[0.9] tracking-[-0.01em] text-[color:var(--cream)] sm:text-[10vw] lg:text-[6.5vw] xl:text-[104px]"
+          >
+            Restaurant
+            <br />
+            Marketing
+            <br />
+            <span className="italic font-display font-normal text-[color:var(--cream)]/95" style={{ letterSpacing: "-0.02em" }}>
+              Kit.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.35 }}
+            className="mt-8 max-w-lg text-[15px] leading-[1.75] text-cream/70"
+          >
+            Restaurantele cu identitate nu se construiesc cu template-uri generice. Îți dăm{" "}
+            <strong className="font-medium text-cream">1.000+ fișiere editabile</strong> și un{" "}
+            <strong className="font-medium text-cream">calendar de marketing pe 12 luni</strong> — meniuri, postări, flyere, calendar și AI prompts. De la strategie la execuție.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.5 }}
+            className="mt-10 flex flex-wrap items-center gap-8"
+          >
+            <Link
+              to="/preturi"
+              className="group relative inline-flex items-center gap-3 bg-[color:var(--cream)] px-10 py-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors duration-500 hover:bg-white"
+            >
+              Cumpără Kit-ul
+              <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
+            </Link>
+            <a href="#testimoniale" className="group inline-flex items-center gap-2 border-b border-cream/20 pb-1 text-[11px] font-medium uppercase tracking-[0.25em] text-cream/70 transition-colors hover:text-cream">
+              🎧 Ascultă recenziile
+            </a>
+          </motion.div>
+
+          {/* Ribbon badges — Christoph Gey style */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.75 }}
+            className="mt-14 flex flex-wrap gap-2.5"
+          >
+            {[
+              { Icon: Award, label: "Awwwards" },
+              { Icon: Star, label: "4.9/5" },
+              { Icon: Flame, label: "500+" },
+              { Icon: ShieldCheck, label: "SSL" },
+              { Icon: Sparkles, label: "AI" },
+            ].map(({ Icon, label }, i) => (
+              <Ribbon key={i} label={label} Icon={Icon} />
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Right column — portrait/hero image */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mx-auto inline-flex items-center gap-2 rounded-full border border-[color:var(--gold)]/30 bg-white/[0.02] px-4 py-1.5 text-xs tracking-widest text-gold uppercase"
+          initial={{ opacity: 0, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
         >
-          <Sparkles size={12} /> Ediția 2026 · Pentru HoReCa România
-        </motion.div>
-
-        <SplitText
-          as="h1"
-          text="Un an întreg de marketing pentru restaurantul tău."
-          className="mt-8 font-display text-4xl leading-[1.05] text-cream sm:text-5xl md:text-6xl lg:text-7xl"
-        />
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.1 }}
-          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream/70"
-        >
-          Peste 1.000 de fișiere editabile în Canva — meniuri, postări, flyere, calendare de marketing și AI prompts.
-          Livrate instant. Fără designer, fără bătăi de cap.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.3 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
-        >
-          <Link to="/preturi" className="btn-gold gold-pulse">
-            Cumpără acum — de la 199 lei
-          </Link>
-          <a href="#testimoniale" className="btn-ghost-gold">
-            🎧 Ascultă ce spun clienții
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.6 }}
-          className="mx-auto mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-warm"
-        >
-          <span className="inline-flex items-center gap-1.5"><Download size={12} className="text-gold" /> Descărcare instant</span>
-          <span className="inline-flex items-center gap-1.5"><ShieldCheck size={12} className="text-gold" /> Plată securizată Shopify</span>
-          <span className="inline-flex items-center gap-1.5">⭐ 4.9 / 187 recenzii</span>
+          <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <img
+              src={heroMenu}
+              alt="Meniu editorial restaurant premium"
+              width={1024}
+              height={1280}
+              className="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(11,11,12,0.6) 0%, rgba(11,11,12,0) 30%, rgba(11,11,12,0) 100%)",
+              }}
+            />
+          </div>
+          {/* corner mark */}
+          <div className="absolute right-4 top-4 rotate-90 text-[9px] font-medium uppercase tracking-[0.5em] text-cream/40">
+            Editorial · 2026
+          </div>
         </motion.div>
       </div>
-
-      {/* Hero mockup composition */}
-      <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1.4, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto mt-20 max-w-5xl px-6"
-      >
-        <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-[color:var(--gold)]/25 bg-carbon shadow-elegant">
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 30% 40%, rgba(212,175,106,0.15), transparent 50%), radial-gradient(circle at 70% 60%, rgba(184,137,74,0.12), transparent 55%)",
-            }}
-          />
-          <div className="relative grid h-full grid-cols-12 gap-4 p-6 sm:p-10">
-            <MockCard className="col-span-5 row-span-2" title="MENIU · Pizzerie" tone="a" />
-            <MockCard className="col-span-4" title="Postare IG" tone="b" />
-            <MockCard className="col-span-3" title="Story" tone="c" />
-            <MockCard className="col-span-3" title="Flyer" tone="d" />
-            <MockCard className="col-span-4" title="QR Meniu" tone="e" />
-          </div>
-        </div>
-        <div className="hairline mx-auto mt-6 max-w-md" />
-      </motion.div>
     </section>
   );
 }
 
-function MockCard({ title, tone, className = "" }: { title: string; tone: string; className?: string }) {
-  const tones: Record<string, string> = {
-    a: "from-[#3a2418] to-[#1a0f08]",
-    b: "from-[#2a1f14] to-[#0f0a06]",
-    c: "from-[#241a12] to-[#0d0805]",
-    d: "from-[#2f2116] to-[#120b06]",
-    e: "from-[#1e1810] to-[#0a0705]",
-  };
+function Ribbon({ label, Icon }: { label: string; Icon: React.ComponentType<{ size?: number }> }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl border border-white/5 bg-gradient-to-br ${tones[tone]} ${className}`}>
-      <div className="absolute left-3 top-3 text-[10px] uppercase tracking-widest text-gold/80">{title}</div>
+    <div className="group relative">
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 70% 30%, rgba(240,217,168,0.25), transparent 50%)",
-        }}
-      />
-      <div className="absolute inset-x-4 bottom-4 space-y-1.5">
-        <div className="h-2 w-3/4 rounded bg-cream/20" />
-        <div className="h-2 w-1/2 rounded bg-cream/10" />
+        className="flex flex-col items-center justify-center gap-1 border border-cream/15 bg-cream/[0.03] px-3 py-3 text-cream/70 transition-all hover:border-cream/40 hover:text-cream"
+        style={{ clipPath: "polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)", minWidth: "58px", minHeight: "68px" }}
+      >
+        <Icon size={14} />
+        <span className="text-[8px] font-medium uppercase tracking-[0.15em]">{label}</span>
       </div>
     </div>
   );
