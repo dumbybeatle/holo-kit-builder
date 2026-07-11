@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { FadeUp } from "@/components/motion/FadeUp";
-import { Mail, Loader2, Check } from "lucide-react";
+import { motion } from "motion/react";
+import { Loader2, Check } from "lucide-react";
 
 export function FinalCTA() {
   const [email, setEmail] = useState("");
@@ -24,57 +24,97 @@ export function FinalCTA() {
   };
 
   return (
-    <section className="relative overflow-hidden py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(600px 300px at 50% 50%, color-mix(in oklab, var(--gold) 18%, transparent), transparent 70%)",
-        }}
-      />
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
-        <FadeUp>
-          <h2 className="font-display text-4xl leading-tight text-cream sm:text-6xl">
-            Gata să oprești <em className="gold-text not-italic">bătaia de cap</em> cu marketingul?
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-cream/70">
-            Primești pe email 5 șabloane gratuite (meniu, story, flyer) ca să vezi calitatea înainte să cumperi.
-          </p>
-
-          <form onSubmit={submit} className="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
-              <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-warm" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="numele@restaurantultau.ro"
-                className="h-12 w-full rounded-full border border-[color:var(--gold)]/25 bg-ink pl-11 pr-4 text-sm text-cream placeholder:text-muted-warm focus:border-gold focus:outline-none"
-              />
+    <section className="relative overflow-hidden bg-ink py-28 lg:py-40">
+      <div className="mx-auto max-w-[1400px] px-8 lg:px-16">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-24"
+        >
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/40">
+              <span className="h-px w-6 bg-cream/30" />
+              COLOFON
             </div>
-            <button type="submit" disabled={status === "loading" || status === "done"} className="btn-gold shrink-0">
-              {status === "loading" ? <Loader2 size={16} className="animate-spin" /> : status === "done" ? <Check size={16} /> : "Trimite-mi mostrele"}
-            </button>
-          </form>
-          {status === "done" && (
-            <p className="mt-4 text-sm text-gold">Mulțumim! Verifică email-ul în următoarele minute.</p>
-          )}
-          {status === "error" && (
-            <p className="mt-4 text-sm text-destructive">A apărut o eroare. Încearcă din nou sau scrie-ne direct.</p>
-          )}
-
-          <p className="mt-8 text-xs text-muted-warm">
-            Prin trimitere accepți{" "}
-            <Link to="/confidentialitate" className="underline underline-offset-4 hover:text-gold">Politica de confidențialitate</Link>.
-          </p>
-
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/preturi" className="btn-gold gold-pulse">Vezi pachetele</Link>
-            <Link to="/demo" className="btn-ghost-gold">Vezi mostre</Link>
+            <h2 className="mt-8 font-condensed text-[72px] font-medium uppercase leading-[0.9] tracking-[-0.02em] text-cream lg:text-[140px]">
+              Ești
+              <br />
+              gata?
+            </h2>
+            <p className="mt-10 max-w-md font-display text-[22px] italic leading-[1.4] text-cream/70 lg:text-[28px]">
+              Cinci șabloane trimise pe email — meniu, story, flyer.
+              <span className="text-cream/40"> Fără cost. Ca să vezi calitatea înainte.</span>
+            </p>
           </div>
-        </FadeUp>
+
+          <div className="lg:col-span-5 lg:pt-8">
+            <form onSubmit={submit} className="border-b border-cream/25 pb-5">
+              <label className="block text-[10px] font-medium uppercase tracking-[0.35em] text-cream/50">
+                Email
+              </label>
+              <div className="mt-4 flex items-center gap-4">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="numele@restaurantultau.ro"
+                  className="flex-1 bg-transparent font-display text-[22px] italic text-cream placeholder:text-cream/25 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={status === "loading" || status === "done"}
+                  className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.3em] text-cream transition-colors hover:text-cream/60 disabled:opacity-50"
+                >
+                  {status === "loading" ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : status === "done" ? (
+                    <Check size={16} />
+                  ) : (
+                    "Trimite →"
+                  )}
+                </button>
+              </div>
+            </form>
+
+            {status === "done" && (
+              <p className="mt-4 text-[11px] uppercase tracking-[0.3em] text-cream/70">
+                Mulțumim — verifică inbox-ul.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="mt-4 text-[11px] uppercase tracking-[0.3em] text-destructive">
+                Eroare. Încearcă din nou.
+              </p>
+            )}
+
+            <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-cream/35">
+              Prin trimitere accepți{" "}
+              <Link to="/confidentialitate" className="text-cream/60 underline underline-offset-4 hover:text-cream">
+                Politica de confidențialitate
+              </Link>
+            </p>
+
+            <div className="mt-16 flex flex-col gap-4">
+              <Link
+                to="/preturi"
+                className="group inline-flex items-center justify-between border-b border-cream/25 pb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-cream transition-all hover:border-cream"
+              >
+                Vezi cele trei ediții
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+              <Link
+                to="/demo"
+                className="group inline-flex items-center justify-between border-b border-cream/15 pb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-cream/70 transition-all hover:border-cream hover:text-cream"
+              >
+                Vezi mostre & demo
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

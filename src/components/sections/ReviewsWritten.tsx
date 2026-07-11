@@ -1,4 +1,4 @@
-import { FadeUp } from "@/components/motion/FadeUp";
+import { motion } from "motion/react";
 import { Star } from "lucide-react";
 
 const REVIEWS = [
@@ -12,28 +12,57 @@ const REVIEWS = [
 
 export function ReviewsWritten() {
   return (
-    <section className="py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <FadeUp className="text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold">Recenzii scrise</p>
-          <h2 className="mt-4 font-display text-4xl text-cream sm:text-5xl">
-            4.9 ★ din <span className="font-num">187</span> recenzii verificate.
-          </h2>
-        </FadeUp>
+    <section className="bg-ink py-24 lg:py-32">
+      <div className="mx-auto max-w-[1400px] px-8 lg:px-16">
+        <motion.header
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 items-end gap-10 border-b border-cream/10 pb-14 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/40">
+              <span className="h-px w-6 bg-cream/30" />
+              CAP. 06 — SCRISORI
+            </div>
+            <p className="mt-6 font-condensed text-[64px] font-medium uppercase leading-[0.9] tracking-[-0.01em] text-cream lg:text-[88px]">
+              4,9 <span className="text-cream/40">/</span> 5
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="font-display text-[24px] italic leading-[1.3] text-cream/80 lg:text-[28px]">
+              Din <span className="font-num not-italic text-cream">187</span> de recenzii verificate — proprietari din toată România.
+            </h2>
+          </div>
+        </motion.header>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 divide-y divide-cream/10 border-b border-cream/10 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-3">
           {REVIEWS.map((r, i) => (
-            <FadeUp key={i} delay={(i % 3) * 0.08}>
-              <article className="h-full rounded-2xl border border-[color:var(--gold)]/15 bg-carbon p-6">
-                <div className="flex gap-1 text-gold">
-                  {Array.from({ length: r.stars }).map((_, k) => <Star key={k} size={14} fill="currentColor" />)}
+            <motion.article
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className={`p-8 lg:p-10 ${i >= 3 ? "md:border-t md:border-cream/10" : ""}`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex gap-1 text-cream">
+                  {Array.from({ length: r.stars }).map((_, k) => <Star key={k} size={12} fill="currentColor" />)}
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-cream/80">"{r.text}"</p>
-                <p className="mt-5 text-xs uppercase tracking-widest text-muted-warm">
-                  <span className="text-cream">{r.name}</span> · {r.type} · {r.city}
-                </p>
-              </article>
-            </FadeUp>
+                <span className="font-num text-[11px] text-cream/40">Nº {(i + 1).toString().padStart(3, "0")}</span>
+              </div>
+              <p className="mt-8 font-display text-[19px] italic leading-[1.5] text-cream/85">
+                "{r.text}"
+              </p>
+              <div className="mt-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.3em] text-cream/50">
+                <span className="h-px w-6 bg-cream/20" />
+                <span className="text-cream">{r.name}</span>
+                <span>·</span>
+                <span>{r.type}, {r.city}</span>
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

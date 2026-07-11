@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
-import { FadeUp } from "@/components/motion/FadeUp";
+import { motion } from "motion/react";
 import { CHECKOUT_URLS } from "@/lib/shopify";
 
 const PLANS = [
   {
     id: "basic" as const,
     name: "Basic",
+    number: "I",
     price: 199,
-    tagline: "Perfect ca să încerci",
+    tagline: "Pentru început",
     features: [
       "20 modele meniuri Canva",
       "100 postări social media",
@@ -20,11 +20,12 @@ const PLANS = [
   {
     id: "pro" as const,
     name: "Pro",
+    number: "II",
     price: 349,
-    tagline: "Cel mai popular",
+    tagline: "Cel mai ales",
     highlight: true,
     features: [
-      "Toate din Basic +",
+      "Tot din Basic",
       "50 modele meniuri Canva",
       "365 postări pentru un an",
       "Pachet complet flyere & afișe",
@@ -37,10 +38,11 @@ const PLANS = [
   {
     id: "premium" as const,
     name: "Premium",
+    number: "III",
     price: 499,
     tagline: "Ediții noi incluse",
     features: [
-      "Tot din Pro +",
+      "Tot din Pro",
       "Actualizări gratuite 12 luni",
       "Șabloane sezoniere noi",
       "Bonus: calculator cost & adaos",
@@ -50,67 +52,99 @@ const PLANS = [
   },
 ];
 
-export function Pricing({ compact = false }: { compact?: boolean }) {
+export function Pricing() {
   return (
-    <section className={compact ? "py-16" : "py-24"} id="preturi">
-      <div className="mx-auto max-w-6xl px-6">
-        <FadeUp className="text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold">Prețuri</p>
-          <h2 className="mt-4 font-display text-4xl text-cream sm:text-5xl">
-            Alege ce se potrivește <em className="text-gold">localului tău</em>.
-          </h2>
-          <p className="mx-auto mt-4 max-w-lg text-cream/70">
-            Plată o singură dată. Fără abonament, fără costuri ascunse. Facturare cu TVA.
-          </p>
-        </FadeUp>
+    <section className="bg-ink py-24 lg:py-32" id="preturi">
+      <div className="mx-auto max-w-[1400px] px-8 lg:px-16">
+        <motion.header
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 items-end gap-10 border-b border-cream/10 pb-14 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/40">
+              <span className="h-px w-6 bg-cream/30" />
+              CAP. 07 — EDIȚII
+            </div>
+            <p className="mt-6 font-condensed text-[64px] font-medium uppercase leading-[0.9] tracking-[-0.01em] text-cream lg:text-[96px]">
+              Trei ediții
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="font-display text-[24px] italic leading-[1.3] text-cream/80 lg:text-[28px]">
+              Plată o singură dată. Fără abonament, fără reînnoire —
+              <span className="text-cream/50"> factură cu TVA emisă automat.</span>
+            </h2>
+          </div>
+        </motion.header>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-px bg-cream/10 lg:grid-cols-3">
           {PLANS.map((p, i) => (
-            <FadeUp key={p.id} delay={i * 0.1}>
-              <div
-                className={`relative flex h-full flex-col overflow-hidden rounded-3xl border p-8 transition-all duration-500 ${
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.9, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className={`relative flex flex-col p-10 lg:p-12 ${p.highlight ? "bg-cream text-ink" : "bg-ink text-cream"}`}
+            >
+              <div className="flex items-baseline justify-between">
+                <span className={`font-num text-[11px] uppercase tracking-[0.3em] ${p.highlight ? "text-ink/50" : "text-cream/40"}`}>
+                  Ediția {p.number}
+                </span>
+                <span className={`text-[10px] uppercase tracking-[0.3em] ${p.highlight ? "text-ink/60" : "text-cream/50"}`}>
+                  {p.tagline}
+                </span>
+              </div>
+
+              <p className={`mt-10 font-condensed text-[56px] font-medium uppercase leading-none tracking-[-0.01em] ${p.highlight ? "text-ink" : "text-cream"}`}>
+                {p.name}
+              </p>
+
+              <div className="mt-8 flex items-baseline gap-2">
+                <span className={`font-num text-[72px] leading-none ${p.highlight ? "text-ink" : "text-cream"}`}>
+                  {p.price}
+                </span>
+                <span className={`text-[11px] uppercase tracking-[0.25em] ${p.highlight ? "text-ink/60" : "text-cream/50"}`}>
+                  lei · unic
+                </span>
+              </div>
+
+              <div className={`mt-10 h-px w-full ${p.highlight ? "bg-ink/15" : "bg-cream/15"}`} />
+
+              <ul className="mt-10 flex-1 space-y-4">
+                {p.features.map((f, k) => (
+                  <li key={f} className="flex items-baseline gap-4 text-[14px] leading-[1.5]">
+                    <span className={`font-num text-[10px] shrink-0 ${p.highlight ? "text-ink/40" : "text-cream/35"}`}>
+                      {(k + 1).toString().padStart(2, "0")}
+                    </span>
+                    <span className={p.highlight ? "text-ink/80" : "text-cream/75"}>{f}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={CHECKOUT_URLS[p.id]}
+                className={`mt-12 inline-flex items-center justify-between border-b pb-3 text-[11px] font-semibold uppercase tracking-[0.3em] transition-all ${
                   p.highlight
-                    ? "border-[color:var(--gold)]/60 bg-gradient-to-b from-[#1a1611] to-carbon shadow-[0_30px_80px_-30px_rgba(212,175,106,0.4)]"
-                    : "border-[color:var(--gold)]/15 bg-carbon hover:border-[color:var(--gold)]/40"
+                    ? "border-ink/30 text-ink hover:border-ink"
+                    : "border-cream/25 text-cream/80 hover:border-cream hover:text-cream"
                 }`}
               >
-                {p.highlight && (
-                  <>
-                    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px shimmer" />
-                    <span className="absolute right-6 top-6 rounded-full bg-gold px-3 py-1 text-[10px] font-medium uppercase tracking-widest text-ink">
-                      {p.tagline}
-                    </span>
-                  </>
-                )}
-                {!p.highlight && (
-                  <span className="text-xs uppercase tracking-widest text-muted-warm">{p.tagline}</span>
-                )}
-                <h3 className="mt-4 font-display text-3xl text-cream">{p.name}</h3>
-                <div className="mt-6 flex items-baseline gap-2">
-                  <span className="font-num text-6xl text-cream">{p.price}</span>
-                  <span className="text-sm text-muted-warm">lei · o singură dată</span>
-                </div>
-                <ul className="mt-8 flex-1 space-y-3 text-sm text-cream/80">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5">
-                      <Check size={16} className="mt-0.5 shrink-0 text-gold" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={CHECKOUT_URLS[p.id]}
-                  className={`mt-8 ${p.highlight ? "btn-gold" : "btn-ghost-gold"} w-full justify-center`}
-                >
-                  Cumpără {p.name}
-                </a>
-              </div>
-            </FadeUp>
+                Cumpără ediția {p.number}
+                <span>→</span>
+              </a>
+            </motion.div>
           ))}
         </div>
 
-        <p className="mt-8 text-center text-xs text-muted-warm">
-          Garanție satisfacție 14 zile · <Link to="/retur" className="text-cream/80 underline underline-offset-4 hover:text-gold">vezi politica de retur</Link>
+        <p className="mt-10 text-center text-[11px] uppercase tracking-[0.3em] text-cream/40">
+          Garanție 14 zile ·{" "}
+          <Link to="/retur" className="text-cream/70 underline underline-offset-4 hover:text-cream">
+            politica de retur
+          </Link>
         </p>
       </div>
     </section>
