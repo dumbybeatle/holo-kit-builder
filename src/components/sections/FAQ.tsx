@@ -1,6 +1,6 @@
 import * as Accordion from "@radix-ui/react-accordion";
-import { ChevronDown } from "lucide-react";
-import { FadeUp } from "@/components/motion/FadeUp";
+import { Plus } from "lucide-react";
+import { motion } from "motion/react";
 
 export const FAQ_ITEMS = [
   { q: "Cum primesc fișierele după plată?", a: "Imediat după confirmarea plății prin Shopify primești pe email link-urile Canva și o arhivă zip cu toate fișierele. Ai acces permanent." },
@@ -17,26 +17,56 @@ export const FAQ_ITEMS = [
 
 export function FAQ() {
   return (
-    <section className="py-24" id="faq">
-      <div className="mx-auto max-w-3xl px-6">
-        <FadeUp className="text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold">Întrebări frecvente</p>
-          <h2 className="mt-4 font-display text-4xl text-cream sm:text-5xl">Ce vrei să știi?</h2>
-        </FadeUp>
+    <section className="bg-ink py-24 lg:py-32" id="faq">
+      <div className="mx-auto max-w-[1400px] px-8 lg:px-16">
+        <motion.header
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 items-end gap-10 border-b border-cream/10 pb-14 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-6">
+            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/40">
+              <span className="h-px w-6 bg-cream/30" />
+              CAP. 08 — ÎNTREBĂRI
+            </div>
+            <p className="mt-6 font-condensed text-[64px] font-medium uppercase leading-[0.9] tracking-[-0.01em] text-cream lg:text-[88px]">
+              Ce vrei să știi
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="font-display text-[22px] italic leading-[1.4] text-cream/70 lg:text-[26px]">
+              Zece răspunsuri clare — livrare, licență, actualizări, facturare.
+            </h2>
+          </div>
+        </motion.header>
 
-        <Accordion.Root type="single" collapsible className="mt-14 space-y-3">
+        <Accordion.Root type="single" collapsible className="mt-8">
           {FAQ_ITEMS.map((item, i) => (
             <Accordion.Item
               key={i}
               value={`item-${i}`}
-              className="overflow-hidden rounded-2xl border border-[color:var(--gold)]/15 bg-carbon"
+              className="group border-b border-cream/10"
             >
-              <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-medium text-cream transition-colors hover:text-gold">
-                <span>{item.q}</span>
-                <ChevronDown size={18} className="shrink-0 text-gold transition-transform duration-300 group-data-[state=open]:rotate-180" />
+              <Accordion.Trigger className="flex w-full items-center gap-8 py-8 text-left transition-colors hover:text-cream">
+                <span className="font-num text-[11px] uppercase tracking-[0.3em] text-cream/40 shrink-0 w-12">
+                  {(i + 1).toString().padStart(2, "0")}
+                </span>
+                <span className="flex-1 font-display text-[20px] italic leading-[1.3] text-cream lg:text-[24px]">
+                  {item.q}
+                </span>
+                <Plus
+                  size={20}
+                  className="shrink-0 text-cream/60 transition-transform duration-500 group-data-[state=open]:rotate-45"
+                />
               </Accordion.Trigger>
               <Accordion.Content className="overflow-hidden data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up">
-                <div className="px-6 pb-5 text-sm leading-relaxed text-cream/70">{item.a}</div>
+                <div className="grid grid-cols-1 gap-8 pb-10 lg:grid-cols-12">
+                  <div className="lg:col-span-8 lg:col-start-3">
+                    <p className="text-[15px] leading-[1.75] text-cream/65">{item.a}</p>
+                  </div>
+                </div>
               </Accordion.Content>
             </Accordion.Item>
           ))}
