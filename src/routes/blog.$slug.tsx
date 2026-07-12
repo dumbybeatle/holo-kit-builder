@@ -128,7 +128,7 @@ function Page() {
               </FadeUp>
 
               <div className="mt-16 space-y-8">
-                {paras.slice(1).map((para, i) => (
+                {paras.slice(1).map((para: string, i: number) => (
                   <FadeUp key={i} delay={i * 0.03}>
                     <p className="whitespace-pre-line font-display text-lg leading-relaxed text-cream/85 sm:text-xl">
                       {para}
