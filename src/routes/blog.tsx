@@ -1,169 +1,77 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "motion/react";
 import { PageShell } from "@/components/layout/PageShell";
-import { FadeUp } from "@/components/motion/FadeUp";
 import { BLOG_POSTS } from "@/lib/blog";
 
 export const Route = createFileRoute("/blog")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Jurnal — idei de marketing pentru restaurante" },
-      { name: "description", content: "Articole și ghiduri de marketing pentru restaurante, cafenele și baruri din România." },
-      { property: "og:title", content: "Jurnal HoReCa" },
-      { property: "og:description", content: "Idei, ghiduri și studii de caz pentru localul tău." },
-      { property: "og:url", content: "/blog" },
+      { title: "Blog — Restaurant Marketing Kit" },
+      { name: "description", content: "Idei și ghiduri de marketing pentru restaurante, cafenele și baruri din România." },
+      { property: "og:title", content: "Blog HoReCa" },
+      { property: "og:description", content: "Idei practice pentru localul tău." },
+      { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "/blog" }],
   }),
 });
 
 function Page() {
-  const [featured, ...rest] = BLOG_POSTS;
-
   return (
     <PageShell>
-      {/* Editorial header */}
-      <section className="border-b border-[color:var(--gold)]/15">
-        <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-12 lg:px-10">
-          <div className="flex items-baseline justify-between border-b border-[color:var(--gold)]/20 pb-6">
-            <span className="font-num text-[10px] uppercase tracking-[0.35em] text-gold">
-              — Nr. 001 · Jurnal
-            </span>
-            <span className="font-num text-[10px] uppercase tracking-[0.3em] text-cream/50">
-              {BLOG_POSTS.length} eseuri
-            </span>
-          </div>
-
-          <FadeUp>
-            <h1 className="mt-12 font-condensed text-[14vw] uppercase leading-[0.88] tracking-[-0.02em] text-cream sm:text-[110px]">
-              Idei care aduc
-              <br />
-              <span className="italic text-gold" style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}>
-                mese pline
-              </span>
-              <span className="text-gold">.</span>
-            </h1>
-          </FadeUp>
-
-          <FadeUp delay={0.1}>
-            <div className="mt-10 grid gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-4 lg:col-start-8">
-                <p className="font-display text-lg leading-relaxed text-cream/70">
-                  Un jurnal despre <span className="italic text-cream">meniu, imagine și clienți fideli</span>. Scris pentru proprietari de localuri, fără jargon și fără promisiuni goale.
-                </p>
-              </div>
-            </div>
-          </FadeUp>
+      <section className="bg-background pt-20 pb-16 sm:pt-28">
+        <div className="mx-auto max-w-[760px] px-6 text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-[13px] font-medium text-[color:var(--accent)]"
+          >
+            Blog
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mt-3 text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[64px]"
+          >
+            Idei care aduc mese pline.
+          </motion.h1>
+          <p className="mx-auto mt-5 max-w-[520px] text-[17px] leading-relaxed text-foreground/60">
+            Articole scurte pentru proprietari de restaurante — fără jargon, fără promisiuni goale.
+          </p>
         </div>
       </section>
 
-      {/* Featured */}
-      {featured && (
-        <section className="border-b border-[color:var(--gold)]/15">
-          <div className="mx-auto max-w-[1400px] px-6 py-20 lg:px-10">
-            <div className="flex items-baseline gap-3 border-b border-[color:var(--gold)]/15 pb-4">
-              <span className="font-num text-[10px] text-gold">/ 00</span>
-              <span className="font-condensed text-[12px] uppercase tracking-[0.25em] text-cream/60">
-                Recomandare săptămâna aceasta
-              </span>
-            </div>
-
-            <FadeUp>
-              <Link
-                to="/blog/$slug"
-                params={{ slug: featured.slug }}
-                className="group mt-12 grid gap-10 lg:grid-cols-12"
+      <section className="bg-background pb-24 sm:pb-32">
+        <div className="mx-auto max-w-[900px] px-6">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {BLOG_POSTS.map((p, i) => (
+              <motion.li
+                key={p.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: i * 0.04 }}
               >
-                <div className="lg:col-span-2">
-                  <p className="font-num text-[10px] uppercase tracking-[0.3em] text-gold">
-                    {featured.category}
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: p.slug }}
+                  className="group block h-full rounded-3xl bg-[color:var(--carbon)] p-7 transition-colors hover:bg-black/[0.06]"
+                >
+                  <p className="text-[12px] font-medium uppercase tracking-wider text-[color:var(--accent)]">
+                    {p.category}
                   </p>
-                  <p className="mt-3 font-num text-[10px] uppercase tracking-[0.25em] text-cream/50">
-                    {featured.date}
-                    <br />
-                    {featured.readTime} min
-                  </p>
-                </div>
-
-                <div className="lg:col-span-10">
-                  <h2 className="font-condensed text-[7vw] uppercase leading-[0.9] tracking-[-0.01em] text-cream transition-colors group-hover:text-gold sm:text-6xl lg:text-7xl">
-                    {featured.title.split(" ").slice(0, -2).join(" ")}{" "}
-                    <span
-                      className="italic text-gold"
-                      style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
-                    >
-                      {featured.title.split(" ").slice(-2).join(" ")}
-                    </span>
+                  <h2 className="mt-3 text-[22px] font-semibold leading-tight tracking-tight text-foreground group-hover:underline">
+                    {p.title}
                   </h2>
-                  <p className="mt-8 max-w-2xl font-display text-xl leading-relaxed text-cream/70">
-                    {featured.excerpt}
+                  <p className="mt-3 text-[14px] leading-relaxed text-foreground/65">{p.excerpt}</p>
+                  <p className="mt-5 text-[12px] text-foreground/50">
+                    {p.date} · {p.readTime} min lectură
                   </p>
-                  <p className="mt-8 inline-flex items-baseline gap-2 font-condensed text-[12px] uppercase tracking-[0.25em] text-gold">
-                    <span className="font-num">→</span> Citește eseul
-                  </p>
-                </div>
-              </Link>
-            </FadeUp>
-          </div>
-        </section>
-      )}
-
-      {/* List */}
-      <section>
-        <div className="mx-auto max-w-[1400px] px-6 py-20 lg:px-10">
-          <div className="flex items-baseline gap-3 border-b border-[color:var(--gold)]/15 pb-4">
-            <span className="font-num text-[10px] text-gold">/ 01</span>
-            <span className="font-condensed text-[12px] uppercase tracking-[0.25em] text-cream/60">
-              Toate eseurile
-            </span>
-          </div>
-
-          <ul className="mt-4">
-            {rest.map((p, i) => (
-              <FadeUp key={p.slug} delay={i * 0.05}>
-                <li className="border-b border-[color:var(--gold)]/15">
-                  <Link
-                    to="/blog/$slug"
-                    params={{ slug: p.slug }}
-                    className="group grid items-baseline gap-6 py-10 lg:grid-cols-12"
-                  >
-                    <div className="lg:col-span-1">
-                      <span className="font-num text-[11px] text-gold">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-
-                    <div className="lg:col-span-2">
-                      <p className="font-num text-[10px] uppercase tracking-[0.25em] text-cream/50">
-                        {p.category}
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-6">
-                      <h3 className="font-condensed text-3xl uppercase leading-[0.95] tracking-[-0.005em] text-cream transition-colors group-hover:text-gold sm:text-4xl">
-                        {p.title}
-                      </h3>
-                      <p className="mt-3 max-w-xl font-display text-base italic text-cream/60">
-                        {p.excerpt}
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-2">
-                      <p className="font-num text-[10px] uppercase tracking-[0.25em] text-cream/50">
-                        {p.date}
-                        <br />
-                        {p.readTime} min lectură
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-1 lg:text-right">
-                      <span className="font-num text-lg text-gold transition-transform group-hover:translate-x-1 inline-block">
-                        →
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              </FadeUp>
+                </Link>
+              </motion.li>
             ))}
           </ul>
         </div>

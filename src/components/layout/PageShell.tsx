@@ -5,9 +5,9 @@ import { CookieBanner } from "./CookieBanner";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-screen flex-col bg-ink text-cream">
+    <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       <Nav />
-      <main className="flex-1 pt-20">{children}</main>
+      <main className="flex-1 pt-14">{children}</main>
       <Footer />
       <CookieBanner />
     </div>

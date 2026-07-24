@@ -1,151 +1,118 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { CHECKOUT_URLS } from "@/lib/shopify";
+import { Check } from "lucide-react";
 
 const PLANS = [
   {
-    id: "basic" as const,
-    name: "Basic",
-    number: "I",
-    price: 199,
-    tagline: "Pentru început",
+    name: "Starter",
+    price: "199",
+    tagline: "Pentru un singur local",
     features: [
-      "20 modele meniuri Canva",
-      "100 postări social media",
-      "Flyere esențiale",
-      "Meniu QR (1 variantă)",
-      "Livrare instant",
+      "50 meniuri editabile în Canva",
+      "60 postări social media",
+      "10 flyere print-ready",
+      "Livrare instant după plată",
     ],
+    cta: "Cumpără Starter",
+    featured: false,
   },
   {
-    id: "pro" as const,
     name: "Pro",
-    number: "II",
-    price: 349,
-    tagline: "Cel mai ales",
-    highlight: true,
+    price: "499",
+    tagline: "Un an complet, cel mai ales",
     features: [
-      "Tot din Basic",
-      "50 modele meniuri Canva",
-      "365 postări pentru un an",
-      "Pachet complet flyere & afișe",
-      "Calendar de marketing lunar",
-      "AI Prompt Pack",
-      "Foto & mockups",
-      "Suport email 30 zile",
+      "Toate cele din Starter",
+      "365 postări planificate anual",
+      "Calendar marketing 12 luni",
+      "40+ flyere & afișe sezoniere",
+      "Pachet AI prompts inclus",
     ],
+    cta: "Cumpără Pro",
+    featured: true,
   },
   {
-    id: "premium" as const,
-    name: "Premium",
-    number: "III",
-    price: 499,
-    tagline: "Ediții noi incluse",
+    name: "Studio",
+    price: "899",
+    tagline: "Pentru grupuri de restaurante",
     features: [
-      "Tot din Pro",
-      "Actualizări gratuite 12 luni",
-      "Șabloane sezoniere noi",
-      "Bonus: calculator cost & adaos",
-      "Bonus: planner stocuri și personal",
-      "Suport prioritar",
+      "Toate cele din Pro",
+      "Licență pentru 5 locații",
+      "Sesiune 1-la-1 de onboarding",
+      "Update-uri gratuite 12 luni",
     ],
+    cta: "Cumpără Studio",
+    featured: false,
   },
 ];
 
 export function Pricing() {
   return (
-    <section className="bg-ink py-24 lg:py-32" id="preturi">
-      <div className="mx-auto max-w-[1400px] px-8 lg:px-16">
-        <motion.header
-          initial={{ opacity: 0, y: 30 }}
+    <section id="preturi" className="bg-[color:var(--carbon)] py-24 sm:py-32">
+      <div className="mx-auto max-w-[1000px] px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-end gap-10 border-b border-cream/10 pb-14 lg:grid-cols-12"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="text-center"
         >
-          <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/40">
-              <span className="h-px w-6 bg-cream/30" />
-              CAP. 07 — EDIȚII
-            </div>
-            <p className="mt-6 font-condensed text-[64px] font-medium uppercase leading-[0.9] tracking-[-0.01em] text-cream lg:text-[96px]">
-              Trei ediții
-            </p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <h2 className="font-display text-[24px] italic leading-[1.3] text-cream/80 lg:text-[28px]">
-              Plată o singură dată. Fără abonament, fără reînnoire —
-              <span className="text-cream/50"> factură cu TVA emisă automat.</span>
-            </h2>
-          </div>
-        </motion.header>
+          <p className="text-[13px] font-medium text-[color:var(--accent)]">Prețuri</p>
+          <h2 className="mx-auto mt-3 max-w-[640px] text-[36px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[52px]">
+            O singură plată. <span className="text-foreground/50">Fără abonament.</span>
+          </h2>
+        </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 gap-px bg-cream/10 lg:grid-cols-3">
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
           {PLANS.map((p, i) => (
             <motion.div
-              key={p.id}
-              initial={{ opacity: 0, y: 30 }}
+              key={p.name}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative flex flex-col p-10 lg:p-12 ${p.highlight ? "bg-cream text-ink" : "bg-ink text-cream"}`}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.06 }}
+              className={`flex flex-col rounded-3xl p-8 ${
+                p.featured
+                  ? "bg-foreground text-background shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
+                  : "bg-white text-foreground"
+              }`}
             >
-              <div className="flex items-baseline justify-between">
-                <span className={`font-num text-[11px] uppercase tracking-[0.3em] ${p.highlight ? "text-ink/50" : "text-cream/40"}`}>
-                  Ediția {p.number}
-                </span>
-                <span className={`text-[10px] uppercase tracking-[0.3em] ${p.highlight ? "text-ink/60" : "text-cream/50"}`}>
+              <div>
+                <p className={`text-[13px] font-medium ${p.featured ? "text-white/70" : "text-[color:var(--accent)]"}`}>
+                  {p.name}
+                </p>
+                <p className={`mt-1 text-[13px] ${p.featured ? "text-white/60" : "text-foreground/60"}`}>
                   {p.tagline}
-                </span>
-              </div>
-
-              <p className={`mt-10 font-condensed text-[56px] font-medium uppercase leading-none tracking-[-0.01em] ${p.highlight ? "text-ink" : "text-cream"}`}>
-                {p.name}
-              </p>
-
-              <div className="mt-8 flex items-baseline gap-2">
-                <span className={`font-num text-[72px] leading-none ${p.highlight ? "text-ink" : "text-cream"}`}>
+                </p>
+                <p className="mt-6 text-[48px] font-semibold leading-none tracking-tight">
                   {p.price}
-                </span>
-                <span className={`text-[11px] uppercase tracking-[0.25em] ${p.highlight ? "text-ink/60" : "text-cream/50"}`}>
-                  lei · unic
-                </span>
+                  <span className={`ml-1 text-[16px] font-normal ${p.featured ? "text-white/60" : "text-foreground/50"}`}>
+                    lei
+                  </span>
+                </p>
               </div>
 
-              <div className={`mt-10 h-px w-full ${p.highlight ? "bg-ink/15" : "bg-cream/15"}`} />
-
-              <ul className="mt-10 flex-1 space-y-4">
-                {p.features.map((f, k) => (
-                  <li key={f} className="flex items-baseline gap-4 text-[14px] leading-[1.5]">
-                    <span className={`font-num text-[10px] shrink-0 ${p.highlight ? "text-ink/40" : "text-cream/35"}`}>
-                      {(k + 1).toString().padStart(2, "0")}
-                    </span>
-                    <span className={p.highlight ? "text-ink/80" : "text-cream/75"}>{f}</span>
+              <ul className="mt-8 flex-1 space-y-3">
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-[14px]">
+                    <Check
+                      size={16}
+                      className={`mt-0.5 shrink-0 ${p.featured ? "text-white" : "text-[color:var(--accent)]"}`}
+                    />
+                    <span className={p.featured ? "text-white/85" : "text-foreground/75"}>{f}</span>
                   </li>
                 ))}
               </ul>
 
               <a
-                href={CHECKOUT_URLS[p.id]}
-                className={`mt-12 inline-flex items-center justify-between border-b pb-3 text-[11px] font-semibold uppercase tracking-[0.3em] transition-all ${
-                  p.highlight
-                    ? "border-ink/30 text-ink hover:border-ink"
-                    : "border-cream/25 text-cream/80 hover:border-cream hover:text-cream"
+                href="#"
+                className={`mt-8 inline-flex items-center justify-center rounded-full px-4 py-3 text-[14px] font-medium transition-opacity hover:opacity-90 ${
+                  p.featured ? "bg-white text-foreground" : "bg-[color:var(--accent)] text-white"
                 }`}
               >
-                Cumpără ediția {p.number}
-                <span>→</span>
+                {p.cta}
               </a>
             </motion.div>
           ))}
         </div>
-
-        <p className="mt-10 text-center text-[11px] uppercase tracking-[0.3em] text-cream/40">
-          Garanție 14 zile ·{" "}
-          <Link to="/retur" className="text-cream/70 underline underline-offset-4 hover:text-cream">
-            politica de retur
-          </Link>
-        </p>
       </div>
     </section>
   );
