@@ -1,22 +1,20 @@
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout/PageShell";
-import { FadeUp } from "@/components/motion/FadeUp";
 
 export function LegalPage({ eyebrow, title, updated, children }: {
   eyebrow: string; title: string; updated: string; children: ReactNode;
 }) {
   return (
     <PageShell>
-      <section className="py-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <FadeUp>
-            <p className="text-xs uppercase tracking-[0.3em] text-gold">{eyebrow}</p>
-            <h1 className="mt-4 font-display text-4xl leading-tight text-cream sm:text-5xl">{title}</h1>
-            <p className="mt-3 text-xs uppercase tracking-widest text-muted-warm">Actualizat: {updated}</p>
-          </FadeUp>
-          <FadeUp delay={0.05} className="mt-12 space-y-6 text-[15px] leading-relaxed text-cream/80 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-cream [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:text-gold [&_ul]:list-disc [&_ul]:pl-6 [&_ul_li]:mt-1 [&_a]:text-gold [&_a]:underline [&_a]:underline-offset-4">
+      <section className="bg-background pt-20 pb-24 sm:pt-28">
+        <div className="mx-auto max-w-[720px] px-6">
+          <p className="text-[13px] font-medium text-[color:var(--accent)]">{eyebrow}</p>
+          <h1 className="mt-3 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[52px]">{title}</h1>
+          <p className="mt-3 text-[13px] text-foreground/50">Actualizat: {updated}</p>
+
+          <div className="mt-12 space-y-5 text-[16px] leading-[1.7] text-foreground/80 [&_h2]:mt-10 [&_h2]:text-[22px] [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:mt-6 [&_h3]:text-[18px] [&_h3]:font-semibold [&_h3]:text-foreground [&_ul]:list-disc [&_ul]:pl-6 [&_ul_li]:mt-1 [&_a]:text-[color:var(--accent)] [&_a]:underline [&_a]:underline-offset-2">
             {children}
-          </FadeUp>
+          </div>
         </div>
       </section>
     </PageShell>
