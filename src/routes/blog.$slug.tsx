@@ -72,7 +72,7 @@ function Page() {
           </p>
 
           <div className="mt-12 space-y-6 text-[17px] leading-[1.7] text-foreground/80">
-            {paras.map((para, i) => (
+            {paras.map((para: string, i: number) => (
               <p key={i} className="whitespace-pre-line">
                 {para}
               </p>
