@@ -74,6 +74,14 @@
   --accent-blue-soft: #2997ff;
   --accent-blue-deep: #0058ba;
 
+  /* HoReCa palette */
+  --terracotta: #c2603f;
+  --olive: #6b7f52;
+  --saffron: #d99a20;
+  --wine: #7b3245;
+  --cream-soft: #f7f3ec;
+
+
   --background: #fbfbfd;
   --foreground: #1d1d1f;
   --card: #ffffff;
