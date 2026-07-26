@@ -1,9 +1,11 @@
+import { HorecaDoodles } from "@/components/motion/HorecaDoodles";
 import { motion } from "motion/react";
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-background pt-20 pb-24 sm:pt-28 sm:pb-32">
-      <div className="mx-auto max-w-[900px] px-6 text-center">
+      <HorecaDoodles opacity={0.14} count={6} />
+      <div className="relative z-10 mx-auto max-w-[900px] px-6 text-center">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
