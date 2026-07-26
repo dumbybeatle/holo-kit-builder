@@ -1,14 +1,16 @@
+import { HorecaDoodles } from "@/components/motion/HorecaDoodles";
 import { motion } from "motion/react";
 
 export function FinalCTA() {
   return (
-    <section className="bg-[color:var(--carbon)] py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-[color:var(--carbon)] py-24 sm:py-32">
+      <HorecaDoodles opacity={0.12} count={5} />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-[720px] px-6 text-center"
+        className="relative z-10 mx-auto max-w-[720px] px-6 text-center"
       >
         <h2 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[64px]">
           Începe astăzi.

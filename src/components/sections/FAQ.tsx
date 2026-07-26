@@ -1,3 +1,4 @@
+import { HorecaDoodles } from "@/components/motion/HorecaDoodles";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
@@ -28,8 +29,9 @@ const ITEMS = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-background py-24 sm:py-32">
-      <div className="mx-auto max-w-[760px] px-6">
+    <section className="relative overflow-hidden bg-background py-24 sm:py-32">
+      <HorecaDoodles opacity={0.1} count={4} />
+      <div className="relative z-10 mx-auto max-w-[760px] px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
