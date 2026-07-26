@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/layout/PageShell";
 import { Hero } from "@/components/sections/Hero";
+import { SocialProof } from "@/components/sections/SocialProof";
+import { HorecaStrip } from "@/components/sections/HorecaStrip";
 import { AppleFeatures } from "@/components/sections/AppleFeatures";
 import { Pricing } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
+
 
 export const Route = createFileRoute("/")({
   component: HomePage,
