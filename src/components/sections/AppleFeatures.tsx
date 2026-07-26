@@ -5,23 +5,32 @@ const FEATURES = [
     title: "Meniuri editoriale.",
     desc: "50 de layout-uri Canva pentru restaurant, pizzerie, cafenea, wine bar. Editezi în 5 minute, printezi în aceeași zi.",
     accent: "50 modele",
+    color: "var(--terracotta)",
+    bg: "var(--cream-soft)",
   },
   {
     title: "Un an de conținut.",
     desc: "365 de postări gata scrise în română — feed, story-uri, reels covers, promoții sezoniere.",
     accent: "365 postări",
+    color: "var(--olive)",
+    bg: "color-mix(in oklab, var(--olive) 8%, white)",
   },
   {
     title: "Print premium.",
     desc: "Flyere și afișe CMYK 300 DPI care ridică prețul mediu. Design tipografic sobru, print-ready.",
     accent: "40+ fișiere",
+    color: "var(--saffron)",
+    bg: "color-mix(in oklab, var(--saffron) 9%, white)",
   },
   {
     title: "Calendar 12 luni.",
     desc: "Idei de promoții, texte pentru fiecare platformă, evenimente sezoniere — nu mai stai fără idei duminică seara.",
     accent: "12 luni",
+    color: "var(--wine)",
+    bg: "color-mix(in oklab, var(--wine) 7%, white)",
   },
 ];
+
 
 export function AppleFeatures() {
   return (
@@ -48,9 +57,10 @@ export function AppleFeatures() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.05 }}
-              className="rounded-3xl bg-[color:var(--carbon)] p-8 sm:p-10"
+              className="rounded-3xl p-8 sm:p-10"
+              style={{ background: f.bg }}
             >
-              <p className="text-[13px] font-medium text-[color:var(--accent)]">{f.accent}</p>
+              <p className="text-[13px] font-medium" style={{ color: f.color }}>{f.accent}</p>
               <h3 className="mt-2 text-[24px] font-semibold tracking-tight text-foreground sm:text-[28px]">
                 {f.title}
               </h3>
@@ -58,6 +68,7 @@ export function AppleFeatures() {
             </motion.article>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -62,20 +62,21 @@ export function Hero() {
         transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto mt-20 max-w-[900px] px-6"
       >
-        <div className="relative rounded-[28px] bg-[color:var(--carbon)] p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)] sm:p-10">
+        <div className="relative rounded-[28px] bg-[color:var(--cream-soft)] p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)] sm:p-10">
           <div className="grid grid-cols-3 gap-3 sm:gap-5">
             {[
-              { t: "Meniuri", n: "50" },
-              { t: "Postări", n: "365" },
-              { t: "Flyere", n: "40+" },
+              { t: "Meniuri", n: "50", c: "var(--terracotta)" },
+              { t: "Postări", n: "365", c: "var(--olive)" },
+              { t: "Flyere", n: "40+", c: "var(--saffron)" },
             ].map((c) => (
               <div key={c.t} className="rounded-2xl bg-white p-5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-7">
-                <p className="text-[36px] font-semibold tracking-tight text-foreground sm:text-[52px]">{c.n}</p>
+                <p className="text-[36px] font-semibold tracking-tight sm:text-[52px]" style={{ color: c.c }}>{c.n}</p>
                 <p className="mt-1 text-[13px] text-foreground/60">{c.t}</p>
               </div>
             ))}
           </div>
         </div>
+
       </motion.div>
     </section>
   );
