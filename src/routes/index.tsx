@@ -28,7 +28,10 @@ function HomePage() {
   return (
     <PageShell>
       <Hero />
+      <SocialProof />
       <AppleFeatures />
+      <HorecaStrip />
+
       <Pricing />
       <FAQ />
       <FinalCTA />
