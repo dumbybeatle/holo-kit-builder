@@ -45,6 +45,14 @@
   --color-gold-soft: var(--accent-blue-soft);
   --color-gold-deep: var(--accent-blue-deep);
 
+  /* HoReCa accents — minimal, warm */
+  --color-terracotta: var(--terracotta);
+  --color-olive: var(--olive);
+  --color-saffron: var(--saffron);
+  --color-wine: var(--wine);
+  --color-cream-soft: var(--cream-soft);
+
+
   --font-display: "SF Pro Display", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-condensed: "SF Pro Display", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", "SF Pro Text", ui-sans-serif, system-ui, sans-serif;
