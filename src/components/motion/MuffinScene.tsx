@@ -96,12 +96,17 @@ export function MuffinScene() {
           <motion.g {...stroke} style={{ opacity: useTransform(mouthOpen, (v) => 1 - v), y: chewY }}>
             <path d="M280 300c8 8 32 8 40 0" />
           </motion.g>
-          <motion.g
-            {...stroke}
-            style={{ opacity: mouthOpen, scaleY: mouthOpen, y: chewY, transformBox: "view-box", transformOrigin: "300px 304px" }}
-          >
-            <ellipse cx="300" cy="304" rx="22" ry="16" fill="var(--wine)" fillOpacity="0.12" />
+          <motion.g {...stroke} style={{ opacity: mouthOpen, y: chewY }}>
+            <motion.ellipse
+              cx="300"
+              cy="304"
+              rx="22"
+              ry={mouthRy}
+              fill="var(--wine)"
+              fillOpacity="0.12"
+            />
           </motion.g>
+
 
           {/* gât + umeri + rochie */}
           <g {...stroke}>
