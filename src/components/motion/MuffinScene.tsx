@@ -118,21 +118,20 @@ export function MuffinScene() {
           </g>
 
           {/* braț + briosă */}
-          <motion.g
-            style={{
-              rotate: armRotate,
-              transformBox: "view-box",
-              transformOrigin: "424px 470px",
-            }}
-          >
-            <g {...stroke}>
-              <path d="M424 470c34 14 58 44 64 84" />
-              <path d="M488 554c4 16 2 30-4 42" />
-              {/* mână */}
-              <path d="M470 600c8 12 26 14 36 4" />
-            </g>
+          <g>
+            <motion.path {...stroke} d={armPath} />
+            <motion.path {...stroke} d={handPath} />
 
-            <motion.g style={{ scale: muffinScale, opacity: muffinOpacity, transformBox: "view-box", transformOrigin: "492px 612px" }}>
+            <motion.g
+              style={{
+                x: muffinDX,
+                y: muffinDY,
+                scale: muffinScale,
+                opacity: muffinOpacity,
+                transformBox: "view-box",
+                transformOrigin: "492px 612px",
+              }}
+            >
               <g {...stroke} style={{ color: "var(--saffron)", stroke: "currentColor" }}>
                 <path d="M462 606c0-24 14-40 30-40s30 16 30 40z" />
                 <path d="M460 608h64l-8 44a10 10 0 0 1-10 8h-28a10 10 0 0 1-10-8z" />
@@ -141,7 +140,8 @@ export function MuffinScene() {
                 <circle cx="502" cy="594" r="3" />
               </g>
             </motion.g>
-          </motion.g>
+          </g>
+
 
           {/* firimituri */}
           <motion.g style={{ y: crumb1, opacity: crumbO, color: "var(--saffron)" }}>
