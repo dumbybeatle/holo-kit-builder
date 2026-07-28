@@ -22,8 +22,8 @@ export function MuffinScene() {
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
 
   // Brațul urcă spre gură (morfare de traiectorie, umărul rămâne fix)
-  const handX = useTransform(p, [0.05, 0.45], [472, 352]);
-  const handY = useTransform(p, [0.05, 0.45], [612, 322]);
+  const handX = useTransform(p, [0.05, 0.45], [472, 330]);
+  const handY = useTransform(p, [0.05, 0.45], [612, 302]);
   const elbowX = useTransform(p, [0.05, 0.45], [446, 452]);
   const elbowY = useTransform(p, [0.05, 0.45], [548, 472]);
   const armPath = useMotionTemplate`M398 442 Q${elbowX} ${elbowY} ${handX} ${handY}`;
