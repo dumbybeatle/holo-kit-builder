@@ -27,15 +27,18 @@ export function MuffinScene() {
   const elbowX = useTransform(p, [0.05, 0.45], [446, 452]);
   const elbowY = useTransform(p, [0.05, 0.45], [548, 472]);
   const armPath = useMotionTemplate`M398 442 Q${elbowX} ${elbowY} ${handX} ${handY}`;
-  const muffinDX = useTransform(handX, (v) => v - 472);
-  const muffinDY = useTransform(handY, (v) => v - 612);
+  // briosa e desenată în jurul (300,380); o mutăm în mână (hand + 20px lateral)
+  const muffinX = useTransform(handX, (v) => v + 20 - 300);
+  const muffinY = useTransform(handY, (v) => v - 380);
   const handPath = useMotionTemplate`M${handX} ${handY} m-16 6 q16 14 32 0`;
   // Briosa se micșorează pe măsură ce e mâncată
   const muffinScale = useTransform(p, [0.45, 0.6, 0.75, 0.9], [1, 0.78, 0.5, 0.18]);
   const muffinOpacity = useTransform(p, [0.88, 0.97], [1, 0]);
   // Gura se deschide la mușcături
   const mouthOpen = useTransform(p, [0.42, 0.5, 0.58, 0.66, 0.74, 0.82], [0, 1, 0.2, 1, 0.2, 0.9]);
+  const mouthRy = useTransform(mouthOpen, (v) => 3 + 13 * v);
   const chewY = useTransform(p, [0.45, 1], [0, 6]);
+
   // Obrajii / plăcerea gustului
   const blush = useTransform(p, [0.55, 0.85], [0, 0.55]);
   const sceneScale = useTransform(p, [0, 0.5], [0.96, 1.02]);
