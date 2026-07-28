@@ -7,7 +7,6 @@ import { AppleFeatures } from "@/components/sections/AppleFeatures";
 import { Pricing } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { MuffinScene } from "@/components/motion/MuffinScene";
 
 
 export const Route = createFileRoute("/")({
@@ -31,9 +30,7 @@ function HomePage() {
       <Hero />
       <SocialProof />
       <AppleFeatures />
-      <MuffinScene />
       <HorecaStrip />
-
 
       <Pricing />
       <FAQ />
