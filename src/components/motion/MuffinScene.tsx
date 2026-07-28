@@ -100,7 +100,7 @@ export function MuffinScene() {
             {...stroke}
             style={{ opacity: mouthOpen, scaleY: mouthOpen, y: chewY, transformBox: "view-box", transformOrigin: "300px 304px" }}
           >
-            <ellipse cx="300" cy="304" rx="22" ry="16" />
+            <ellipse cx="300" cy="304" rx="22" ry="16" fill="var(--wine)" fillOpacity="0.12" />
           </motion.g>
 
           {/* gât + umeri + rochie */}
