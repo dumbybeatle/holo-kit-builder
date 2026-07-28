@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from "motion/react";
 
 /**
  * Scenă full-screen: caricatură feminină în linie subțire care, pe măsură ce
