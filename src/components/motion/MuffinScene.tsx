@@ -112,7 +112,13 @@ export function MuffinScene() {
           </g>
 
           {/* braț + briosă */}
-          <motion.g style={{ rotate: armRotate, originX: "424px", originY: "470px" }}>
+          <motion.g
+            style={{
+              rotate: armRotate,
+              transformBox: "view-box",
+              transformOrigin: "424px 470px",
+            }}
+          >
             <g {...stroke}>
               <path d="M424 470c34 14 58 44 64 84" />
               <path d="M488 554c4 16 2 30-4 42" />
