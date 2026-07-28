@@ -31,7 +31,9 @@ function HomePage() {
       <Hero />
       <SocialProof />
       <AppleFeatures />
+      <MuffinScene />
       <HorecaStrip />
+
 
       <Pricing />
       <FAQ />
