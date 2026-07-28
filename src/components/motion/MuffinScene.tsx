@@ -127,25 +127,26 @@ export function MuffinScene() {
             <motion.path {...stroke} d={armPath} />
             <motion.path {...stroke} d={handPath} />
 
+            {/* briosa e desenată în jurul centrului view-box (300,380) ca scalarea
+                să se facă exact în punctul ei, apoi e translatată în mână */}
             <motion.g
               style={{
-                x: muffinDX,
-                y: muffinDY,
+                x: muffinX,
+                y: muffinY,
                 scale: muffinScale,
                 opacity: muffinOpacity,
-                transformBox: "view-box",
-                transformOrigin: "492px 612px",
               }}
             >
               <g {...stroke} style={{ color: "var(--saffron)", stroke: "currentColor" }}>
-                <path d="M462 606c0-24 14-40 30-40s30 16 30 40z" />
-                <path d="M460 608h64l-8 44a10 10 0 0 1-10 8h-28a10 10 0 0 1-10-8z" />
-                <path d="M472 616l-4 36M492 616v36M512 616l4 36" />
-                <circle cx="482" cy="588" r="3" />
-                <circle cx="502" cy="594" r="3" />
+                <path d="M270 374c0-24 14-40 30-40s30 16 30 40z" />
+                <path d="M268 376h64l-8 44a10 10 0 0 1-10 8h-28a10 10 0 0 1-10-8z" />
+                <path d="M280 384l-4 36M300 384v36M320 384l4 36" />
+                <circle cx="290" cy="356" r="3" />
+                <circle cx="310" cy="362" r="3" />
               </g>
             </motion.g>
           </g>
+
 
 
           {/* firimituri */}
