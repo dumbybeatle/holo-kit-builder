@@ -91,8 +91,7 @@ export function MuffinScene() {
           </motion.g>
           <motion.g
             {...stroke}
-            style={{ opacity: mouthOpen, scaleY: mouthOpen, y: chewY }}
-            transform-origin="300 302"
+            style={{ opacity: mouthOpen, scaleY: mouthOpen, y: chewY, transformBox: "view-box", transformOrigin: "300px 304px" }}
           >
             <ellipse cx="300" cy="304" rx="22" ry="16" />
           </motion.g>
@@ -126,7 +125,7 @@ export function MuffinScene() {
               <path d="M470 600c8 12 26 14 36 4" />
             </g>
 
-            <motion.g style={{ scale: muffinScale, opacity: muffinOpacity, originX: "492px", originY: "610px" }}>
+            <motion.g style={{ scale: muffinScale, opacity: muffinOpacity, transformBox: "view-box", transformOrigin: "492px 612px" }}>
               <g {...stroke} style={{ color: "var(--saffron)", stroke: "currentColor" }}>
                 <path d="M462 606c0-24 14-40 30-40s30 16 30 40z" />
                 <path d="M460 608h64l-8 44a10 10 0 0 1-10 8h-28a10 10 0 0 1-10-8z" />
