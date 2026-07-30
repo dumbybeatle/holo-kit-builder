@@ -46,13 +46,14 @@ function Page() {
 
   return (
     <PageShell>
-      <section className="bg-background pt-20 pb-16 sm:pt-28">
-        <div className="mx-auto max-w-[760px] px-6 text-center">
+      <section className="relative overflow-hidden bg-[color:var(--paper)] pt-20 pb-16 sm:pt-28">
+        <div className="paper-grid absolute inset-0 opacity-60" aria-hidden />
+        <div className="relative z-10 mx-auto max-w-[860px] px-6 text-center">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-[13px] font-medium text-[color:var(--accent)]"
+            className="hard-card-sm inline-block rotate-2 bg-[color:var(--pop-pink)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--paper)]"
           >
             Contact
           </motion.p>
@@ -60,17 +61,17 @@ function Page() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mt-3 text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[64px]"
+            className="mt-6 font-condensed text-[clamp(40px,9vw,96px)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-[color:var(--ink0)]"
           >
             Scrie-ne un rând.
           </motion.h1>
-          <p className="mx-auto mt-5 max-w-[520px] text-[17px] leading-relaxed text-foreground/60">
+          <p className="mx-auto mt-6 max-w-[520px] text-[17px] leading-relaxed text-[color:var(--ink0)]/70">
             Răspundem în 24h în zilele lucrătoare. Fără scripturi, fără chatbot — un om care înțelege ospitalitatea.
           </p>
         </div>
       </section>
 
-      <section className="bg-background pb-24 sm:pb-32">
+      <section className="bg-[color:var(--paper)] pb-24 sm:pb-32">
         <div className="mx-auto grid max-w-[1000px] gap-12 px-6 md:grid-cols-[1fr_1.2fr] md:gap-16">
           {/* Info */}
           <aside className="space-y-6">
@@ -78,15 +79,15 @@ function Page() {
             <InfoRow icon={Phone} label="Telefon" value={COMPANY.phone} href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`} />
             <InfoRow icon={MapPin} label="Sediu" value={COMPANY.address} />
 
-            <div className="rounded-3xl bg-[color:var(--carbon)] p-6 text-[13px] text-foreground/70">
-              <p className="font-medium text-foreground">{COMPANY.name}</p>
+            <div className="hard-card bg-[color:var(--pop-lime)] p-6 text-[13px] text-[color:var(--ink0)]/75">
+              <p className="font-bold uppercase text-[color:var(--ink0)]">{COMPANY.name}</p>
               <p className="mt-1">CUI {COMPANY.cui}</p>
               <p>{COMPANY.regCom}</p>
             </div>
           </aside>
 
           {/* Form */}
-          <form onSubmit={submit} className="rounded-3xl bg-[color:var(--carbon)] p-8 sm:p-10">
+          <form onSubmit={submit} className="hard-card bg-[color:var(--pop-sun)] p-8 sm:p-10">
             <div className="space-y-5">
               <Field label="Nume" name="name" required maxLength={100} />
               <Field label="Email" name="email" type="email" required maxLength={255} />
@@ -96,14 +97,14 @@ function Page() {
             <button
               type="submit"
               disabled={status === "loading" || status === "done"}
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--accent)] px-6 py-3 text-[15px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="hard-card-sm mt-8 inline-flex w-full items-center justify-center gap-2 bg-[color:var(--ink0)] px-6 py-3.5 text-[14px] font-bold uppercase tracking-wide text-[color:var(--paper)] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
             >
               {status === "loading" ? (<><Loader2 size={16} className="animate-spin" /> Se trimite</>) :
                 status === "done" ? (<><Check size={16} /> Trimis</>) : "Trimite mesajul"}
             </button>
 
             {status === "done" && (
-              <p className="mt-5 text-[13px] text-foreground/70">Mulțumim — revenim în 24h.</p>
+              <p className="mt-5 text-[13px] text-[color:var(--ink0)]/80">Mulțumim — revenim în 24h.</p>
             )}
             {status === "error" && (
               <p className="mt-5 text-[13px] text-destructive">
@@ -111,9 +112,9 @@ function Page() {
               </p>
             )}
 
-            <p className="mt-6 text-[12px] text-foreground/50">
+            <p className="mt-6 text-[12px] text-[color:var(--ink0)]/60">
               Prin trimitere accepți{" "}
-              <Link to="/confidentialitate" className="text-[color:var(--accent)] hover:underline">
+              <Link to="/confidentialitate" className="font-bold underline">
                 Politica de confidențialitate
               </Link>.
             </p>
@@ -128,11 +129,11 @@ function InfoRow({ icon: Icon, label, value, href }: {
   icon: typeof Mail; label: string; value: string; href?: string;
 }) {
   const content = (
-    <div className="flex items-start gap-4 rounded-2xl bg-[color:var(--carbon)] p-5 transition-colors hover:bg-black/[0.05]">
-      <Icon size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-[color:var(--accent)]" />
+    <div className="hard-card flex items-start gap-4 bg-[color:var(--paper)] p-5 transition-transform hover:-translate-y-1">
+      <Icon size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-[color:var(--pop-red)]" />
       <div>
-        <p className="text-[12px] font-medium uppercase tracking-wider text-foreground/50">{label}</p>
-        <p className="mt-1 text-[15px] text-foreground">{value}</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/55">{label}</p>
+        <p className="mt-1 text-[15px] text-[color:var(--ink0)]">{value}</p>
       </div>
     </div>
   );
@@ -144,13 +145,13 @@ function Field({ label, name, type = "text", required, maxLength }: {
 }) {
   return (
     <label className="block">
-      <span className="text-[12px] font-medium uppercase tracking-wider text-foreground/60">{label}</span>
+      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/70">{label}</span>
       <input
         type={type}
         name={name}
         required={required}
         maxLength={maxLength}
-        className="mt-2 w-full rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[15px] text-foreground placeholder:text-foreground/40 focus:border-[color:var(--accent)] focus:outline-none"
+        className="mt-2 w-full rounded-xl border-2 border-[color:var(--ink0)] bg-[color:var(--paper)] px-4 py-3 text-[15px] text-[color:var(--ink0)] focus:outline-none focus:ring-2 focus:ring-[color:var(--ink0)]"
       />
     </label>
   );
@@ -161,13 +162,13 @@ function Area({ label, name, required, maxLength }: {
 }) {
   return (
     <label className="block">
-      <span className="text-[12px] font-medium uppercase tracking-wider text-foreground/60">{label}</span>
+      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/70">{label}</span>
       <textarea
         name={name}
         required={required}
         maxLength={maxLength}
         rows={5}
-        className="mt-2 w-full resize-none rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[15px] text-foreground placeholder:text-foreground/40 focus:border-[color:var(--accent)] focus:outline-none"
+        className="mt-2 w-full resize-none rounded-xl border-2 border-[color:var(--ink0)] bg-[color:var(--paper)] px-4 py-3 text-[15px] text-[color:var(--ink0)] focus:outline-none focus:ring-2 focus:ring-[color:var(--ink0)]"
       />
     </label>
   );
