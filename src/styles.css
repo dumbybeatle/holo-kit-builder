@@ -52,6 +52,16 @@
   --color-wine: var(--wine);
   --color-cream-soft: var(--cream-soft);
 
+  /* Marketing studio pop palette */
+  --color-pop-red: var(--pop-red);
+  --color-pop-pink: var(--pop-pink);
+  --color-pop-blue: var(--pop-blue);
+  --color-pop-lime: var(--pop-lime);
+  --color-pop-sun: var(--pop-sun);
+  --color-pop-mint: var(--pop-mint);
+  --color-paper: var(--paper);
+  --color-ink0: var(--ink0);
+
 
   --font-display: "SF Pro Display", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-condensed: "SF Pro Display", "Inter", ui-sans-serif, system-ui, sans-serif;
