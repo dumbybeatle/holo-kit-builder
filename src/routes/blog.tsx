@@ -20,13 +20,14 @@ export const Route = createFileRoute("/blog")({
 function Page() {
   return (
     <PageShell>
-      <section className="bg-background pt-20 pb-16 sm:pt-28">
-        <div className="mx-auto max-w-[760px] px-6 text-center">
+      <section className="relative overflow-hidden bg-[color:var(--paper)] pt-20 pb-16 sm:pt-28">
+        <div className="paper-grid absolute inset-0 opacity-60" aria-hidden />
+        <div className="relative z-10 mx-auto max-w-[860px] px-6 text-center">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-[13px] font-medium text-[color:var(--accent)]"
+            className="hard-card-sm inline-block -rotate-2 bg-[color:var(--pop-lime)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]"
           >
             Blog
           </motion.p>
@@ -34,19 +35,19 @@ function Page() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mt-3 text-[44px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[64px]"
+            className="mt-6 font-condensed text-[clamp(40px,9vw,96px)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-[color:var(--ink0)]"
           >
             Idei care aduc mese pline.
           </motion.h1>
-          <p className="mx-auto mt-5 max-w-[520px] text-[17px] leading-relaxed text-foreground/60">
+          <p className="mx-auto mt-6 max-w-[520px] text-[17px] leading-relaxed text-[color:var(--ink0)]/70">
             Articole scurte pentru proprietari de restaurante — fără jargon, fără promisiuni goale.
           </p>
         </div>
       </section>
 
-      <section className="bg-background pb-24 sm:pb-32">
+      <section className="bg-[color:var(--paper)] pb-24 sm:pb-32">
         <div className="mx-auto max-w-[900px] px-6">
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-6 sm:grid-cols-2">
             {BLOG_POSTS.map((p, i) => (
               <motion.li
                 key={p.slug}
@@ -54,20 +55,23 @@ function Page() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: i * 0.04 }}
+                whileHover={{ y: -6, rotate: 0 }}
+                style={{ rotate: i % 2 ? 1 : -1 }}
               >
                 <Link
                   to="/blog/$slug"
                   params={{ slug: p.slug }}
-                  className="group block h-full rounded-3xl bg-[color:var(--carbon)] p-7 transition-colors hover:bg-black/[0.06]"
+                  className="hard-card group block h-full p-7"
+                  style={{ background: ["var(--pop-sun)","var(--pop-mint)","var(--pop-pink)","var(--pop-lime)"][i % 4] }}
                 >
-                  <p className="text-[12px] font-medium uppercase tracking-wider text-[color:var(--accent)]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/60">
                     {p.category}
                   </p>
-                  <h2 className="mt-3 text-[22px] font-semibold leading-tight tracking-tight text-foreground group-hover:underline">
+                  <h2 className="mt-3 font-condensed text-[28px] font-bold uppercase leading-none tracking-tight text-[color:var(--ink0)]">
                     {p.title}
                   </h2>
-                  <p className="mt-3 text-[14px] leading-relaxed text-foreground/65">{p.excerpt}</p>
-                  <p className="mt-5 text-[12px] text-foreground/50">
+                  <p className="mt-3 text-[14px] leading-relaxed text-[color:var(--ink0)]/75">{p.excerpt}</p>
+                  <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/55">
                     {p.date} · {p.readTime} min lectură
                   </p>
                 </Link>

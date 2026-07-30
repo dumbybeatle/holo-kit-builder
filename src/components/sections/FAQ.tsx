@@ -1,4 +1,3 @@
-import { HorecaDoodles } from "@/components/motion/HorecaDoodles";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
@@ -26,43 +25,51 @@ const ITEMS = [
   },
 ];
 
+const COLORS = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)", "var(--pop-blue)"];
+
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="relative overflow-hidden bg-background py-24 sm:py-32">
-      <HorecaDoodles opacity={0.1} count={4} />
-      <div className="relative z-10 mx-auto max-w-[760px] px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center"
-        >
-          <p className="text-[13px] font-medium text-[color:var(--accent)]">Întrebări frecvente</p>
-          <h2 className="mt-3 text-[36px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[48px]">
-            Bun de știut.
-          </h2>
-        </motion.div>
+    <section className="relative overflow-hidden bg-[color:var(--ink0)] py-24 sm:py-32">
+      <div className="relative z-10 mx-auto max-w-[860px] px-6">
+        <h2 className="font-condensed text-[clamp(38px,7vw,84px)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-[color:var(--paper)]">
+          Întrebări
+          <br />
+          <span className="outline-type" style={{ WebkitTextStrokeColor: "var(--pop-lime)" }}>
+            frecvente
+          </span>
+        </h2>
 
-        <div className="mt-12">
+        <div className="mt-12 space-y-3">
           {ITEMS.map((it, i) => {
             const isOpen = open === i;
             return (
-              <div key={it.q} className="border-b border-black/[0.08]">
+              <motion.div
+                key={it.q}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: i * 0.05 }}
+                className="hard-card overflow-hidden"
+                style={{ background: isOpen ? COLORS[i % COLORS.length] : "var(--paper)" }}
+              >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="text-[16px] font-medium text-foreground sm:text-[18px]">{it.q}</span>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[color:var(--carbon)] text-foreground/70">
+                  <span className="font-condensed text-[22px] font-bold uppercase leading-none tracking-wide text-[color:var(--ink0)] sm:text-[26px]">
+                    {it.q}
+                  </span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-[color:var(--ink0)] text-[color:var(--ink0)]">
                     {isOpen ? <Minus size={14} /> : <Plus size={14} />}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="pb-6 text-[15px] leading-relaxed text-foreground/70">{it.a}</div>
+                  <div className="px-6 pb-6 text-[15px] leading-relaxed text-[color:var(--ink0)]/80">
+                    {it.a}
+                  </div>
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>

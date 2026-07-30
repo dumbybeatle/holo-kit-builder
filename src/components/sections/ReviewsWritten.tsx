@@ -1,68 +1,63 @@
 import { motion } from "motion/react";
-import { Star } from "lucide-react";
 
 const REVIEWS = [
-  { name: "Mihai T.", type: "Burger House", city: "Brașov", stars: 5, text: "Cel mai bun pachet pentru bani. Am făcut recuperarea investiției într-o săptămână." },
-  { name: "Diana V.", type: "Pastry & More", city: "Constanța", stars: 5, text: "Postările sunt frumoase și ușor de personalizat. Chiar arată profesionist." },
-  { name: "Cătălin B.", type: "Sports Pub", city: "Sibiu", stars: 5, text: "AI Prompt Pack e genial. Îmi scoate texte de reclame în două minute." },
-  { name: "Ana R.", type: "Cofetărie", city: "Oradea", stars: 4, text: "Ar fi util un modul pentru evenimente private. Restul — impecabil." },
-  { name: "George D.", type: "Food Truck", city: "București", stars: 5, text: "Flyerele de deschidere mi-au adus coadă în prima zi. Recomand!" },
-  { name: "Simona L.", type: "Cafenea", city: "Cluj", stars: 5, text: "Calendarul lunar e o binecuvântare. Nu mai stau cu telefonul înainte de postare." },
+  {
+    q: "Am scos primul flyer în două ore și weekendul următor terasa era plină. Nu am mai plătit agenție de atunci.",
+    n: "Andrei M.",
+    r: "Bistro Nord, Cluj",
+    c: "var(--pop-sun)",
+  },
+  {
+    q: "Cel mai mult m-a ajutat calendarul. Știu luni dimineața ce postez toată săptămâna.",
+    n: "Ioana P.",
+    r: "Café Central, Iași",
+    c: "var(--pop-mint)",
+  },
+  {
+    q: "Meniurile arată ca la localurile din centru. Prețul mediu pe masă a crescut cu 14%.",
+    n: "Radu T.",
+    r: "Trattoria Vecchia, București",
+    c: "var(--pop-pink)",
+  },
+  {
+    q: "Reels-urile au prins imediat. Primul a făcut 80k vizualizări cu telefonul din bucătărie.",
+    n: "Alex D.",
+    r: "Burger Union, Timișoara",
+    c: "var(--pop-lime)",
+  },
 ];
 
 export function ReviewsWritten() {
   return (
-    <section className="bg-ink py-24 lg:py-32">
-      <div className="mx-auto max-w-[1400px] px-8 lg:px-16">
-        <motion.header
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-end gap-10 border-b border-cream/10 pb-14 lg:grid-cols-12"
-        >
-          <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.35em] text-cream/40">
-              <span className="h-px w-6 bg-cream/30" />
-              CAP. 06 — SCRISORI
-            </div>
-            <p className="mt-6 font-condensed text-[64px] font-medium uppercase leading-[0.9] tracking-[-0.01em] text-cream lg:text-[88px]">
-              4,9 <span className="text-cream/40">/</span> 5
-            </p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <h2 className="font-display text-[24px] italic leading-[1.3] text-cream/80 lg:text-[28px]">
-              Din <span className="font-num not-italic text-cream">187</span> de recenzii verificate — proprietari din toată România.
-            </h2>
-          </div>
-        </motion.header>
+    <section className="relative overflow-hidden bg-[color:var(--paper)] py-24 sm:py-32">
+      <div className="paper-grid absolute inset-0 opacity-60" aria-hidden />
+      <div className="relative z-10 mx-auto max-w-[1100px] px-6">
+        <h2 className="font-condensed text-[clamp(38px,7vw,80px)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-[color:var(--ink0)]">
+          Ce zic
+          <span className="ml-3 inline-block -rotate-1 bg-[color:var(--pop-blue)] px-3 text-[color:var(--paper)]">
+            localurile
+          </span>
+        </h2>
 
-        <div className="mt-16 grid grid-cols-1 divide-y divide-cream/10 border-b border-cream/10 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2">
           {REVIEWS.map((r, i) => (
-            <motion.article
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+            <motion.figure
+              key={r.n}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? 1.2 : -1.2 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`p-8 lg:p-10 ${i >= 3 ? "md:border-t md:border-cream/10" : ""}`}
+              transition={{ duration: 0.55, delay: i * 0.07 }}
+              whileHover={{ rotate: 0, y: -6 }}
+              className="hard-card flex flex-col justify-between p-8"
+              style={{ background: r.c }}
             >
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1 text-cream">
-                  {Array.from({ length: r.stars }).map((_, k) => <Star key={k} size={12} fill="currentColor" />)}
-                </div>
-                <span className="font-num text-[11px] text-cream/40">Nº {(i + 1).toString().padStart(3, "0")}</span>
-              </div>
-              <p className="mt-8 font-display text-[19px] italic leading-[1.5] text-cream/85">
-                "{r.text}"
-              </p>
-              <div className="mt-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.3em] text-cream/50">
-                <span className="h-px w-6 bg-cream/20" />
-                <span className="text-cream">{r.name}</span>
-                <span>·</span>
-                <span>{r.type}, {r.city}</span>
-              </div>
-            </motion.article>
+              <blockquote className="font-display text-[22px] leading-[1.3] text-[color:var(--ink0)] sm:text-[26px]">
+                „{r.q}”
+              </blockquote>
+              <figcaption className="mt-8 text-[12px] font-bold uppercase tracking-[0.16em] text-[color:var(--ink0)]/70">
+                {r.n} — {r.r}
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
       </div>

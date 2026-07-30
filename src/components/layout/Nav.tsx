@@ -21,32 +21,34 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-black/[0.06] backdrop-blur-xl" : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b-2 transition-all duration-300 ${
+        scrolled
+          ? "border-[color:var(--ink0)] bg-[color:var(--paper)]/95 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
       }`}
-      style={{
-        background: scrolled ? "rgba(251,251,253,0.72)" : "rgba(251,251,253,0)",
-      }}
     >
-      <div className="mx-auto flex h-14 max-w-[1000px] items-center justify-between px-6">
-        <Link to="/" className="text-[15px] font-semibold tracking-tight text-foreground">
-          Restaurant Marketing Kit
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+        <Link
+          to="/"
+          className="font-condensed text-[22px] font-bold uppercase tracking-tight text-[color:var(--ink0)]"
+        >
+          Restaurant<span style={{ color: "var(--pop-red)" }}>Kit</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           {LINKS.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="text-[13px] text-foreground/80 transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
+              className="text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/70 transition-colors hover:text-[color:var(--ink0)]"
+              activeProps={{ className: "text-[color:var(--ink0)]" }}
             >
               {l.label}
             </Link>
           ))}
           <a
             href="#preturi"
-            className="rounded-full bg-foreground px-4 py-1.5 text-[13px] font-medium text-background transition-opacity hover:opacity-90"
+            className="hard-card-sm bg-[color:var(--pop-red)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--paper)] transition-transform hover:-translate-y-0.5"
           >
             Cumpără
           </a>
@@ -54,7 +56,7 @@ export function Nav() {
 
         <button
           aria-label="Meniu"
-          className="grid h-9 w-9 place-items-center rounded-full text-foreground md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border-2 border-[color:var(--ink0)] text-[color:var(--ink0)] md:hidden"
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X size={18} /> : <Menu size={18} />}
@@ -62,14 +64,14 @@ export function Nav() {
       </div>
 
       {open && (
-        <div className="border-t border-black/[0.06] bg-background/95 backdrop-blur-xl md:hidden">
-          <nav className="mx-auto flex max-w-[1000px] flex-col px-6 py-4">
+        <div className="border-t-2 border-[color:var(--ink0)] bg-[color:var(--paper)] md:hidden">
+          <nav className="mx-auto flex max-w-[1200px] flex-col gap-3 px-6 py-5">
             {LINKS.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-black/[0.06] py-4 text-[15px] text-foreground"
+                className="font-condensed text-[28px] font-bold uppercase text-[color:var(--ink0)]"
               >
                 {l.label}
               </Link>
@@ -77,7 +79,7 @@ export function Nav() {
             <a
               href="#preturi"
               onClick={() => setOpen(false)}
-              className="mt-6 inline-flex justify-center rounded-full bg-foreground px-4 py-3 text-[14px] font-medium text-background"
+              className="hard-card-sm mt-3 inline-flex justify-center bg-[color:var(--pop-red)] px-4 py-3 text-[13px] font-bold uppercase tracking-wide text-[color:var(--paper)]"
             >
               Cumpără kit-ul
             </a>
