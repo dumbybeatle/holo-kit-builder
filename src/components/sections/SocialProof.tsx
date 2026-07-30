@@ -6,20 +6,17 @@ const LOGOS = [
 
 export function SocialProof() {
   return (
-    <section className="border-y border-black/[0.06] bg-background py-8">
-      <div className="mx-auto max-w-[1400px] overflow-hidden px-6">
-        <div className="marquee flex w-max items-center gap-16">
-          {[...LOGOS, ...LOGOS].map((name, i) => (
-            <span
-              key={i}
-              className="whitespace-nowrap text-[18px] font-medium uppercase tracking-[0.12em] text-foreground/35"
-            >
-              {name}
-            </span>
-          ))}
-        </div>
+    <section className="overflow-hidden border-b-2 border-[color:var(--ink0)] bg-[color:var(--pop-lime)] py-4">
+      <div className="marquee-rev flex w-max items-center gap-12">
+        {[...LOGOS, ...LOGOS].map((name, i) => (
+          <span
+            key={i}
+            className="whitespace-nowrap font-condensed text-[22px] font-bold uppercase tracking-[0.08em] text-[color:var(--ink0)]/80"
+          >
+            {name} <span className="text-[color:var(--pop-red)]">●</span>
+          </span>
+        ))}
       </div>
     </section>
   );
 }
-
