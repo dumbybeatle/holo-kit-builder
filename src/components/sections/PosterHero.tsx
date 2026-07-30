@@ -35,7 +35,7 @@ export function PosterHero() {
           Ediția 2026 · România
         </motion.div>
 
-        <h1 className="mt-7 font-condensed text-[clamp(52px,11vw,140px)] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-[color:var(--ink0)]">
+        <h1 className="mt-7 font-condensed text-[clamp(52px,11vw,140px)] font-bold uppercase leading-[1.02] tracking-[-0.03em] text-[color:var(--ink0)]">
           <motion.span
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ export function PosterHero() {
             className="block"
           >
             <span
-              className="inline-block -rotate-1 px-4 text-[color:var(--paper)]"
+              className="inline-block -rotate-1 px-4 pb-1 text-[color:var(--paper)]"
               style={{ background: "var(--pop-red)" }}
             >
               MARKETING
@@ -98,7 +98,7 @@ export function PosterHero() {
         </motion.div>
 
         {/* cifre sticker */}
-        <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="relative z-20 mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             { n: "1.000+", t: "creații", c: "var(--pop-pink)" },
             { n: "365", t: "postări", c: "var(--pop-blue)" },
