@@ -26,7 +26,7 @@ function Page() {
       <h2>2. Ce date colectam</h2>
       <ul>
         <li><strong>Date de contact:</strong> nume, email, telefon (cand ni le oferi prin formular sau la comanda).</li>
-        <li><strong>Date de facturare:</strong> denumire firma, CUI, adresa (la comanda).</li>
+        
         <li><strong>Date de plata:</strong> procesate direct de Shopify si procesatorii sai — nu stocam date de card.</li>
         <li><strong>Date tehnice:</strong> adresa IP, tipul de browser, cookies (cu consimtamant, vezi <a href="/cookies">Politica de cookies</a>).</li>
       </ul>
