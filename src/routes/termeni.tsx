@@ -24,7 +24,8 @@ function Page() {
       <p>Vindem un pachet digital cu sabloane editabile (Canva si zip) pentru marketingul unitatilor HoReCa. Livrarea se face electronic, prin email, imediat dupa confirmarea platii.</p>
 
       <h2>2. Comanda si plata</h2>
-      <p>Platile sunt procesate prin Shopify, care asigura procesarea securizata prin furnizori autorizati de plati (Stripe, PayPal etc.). Pretul afisat este final, cu TVA inclus. Factura fiscala se emite automat pe datele introduse la checkout.</p>
+      <p>Platile sunt procesate prin Shopify, care asigura procesarea securizata prin furnizori autorizati de plati (Stripe, PayPal etc.). Pretul afisat este final, cu TVA inclus.</p>
+
 
       <h2>3. Livrare</h2>
       <p>Produsul se livreaza electronic, la adresa de email introdusa la comanda, imediat dupa validarea platii (de regula in cateva minute). Daca dupa 2 ore nu ai primit email-ul, verifica spam si contacteaza-ne la {COMPANY.email}.</p>
