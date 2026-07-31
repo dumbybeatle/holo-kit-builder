@@ -1,5 +1,5 @@
 import { ShieldCheck, Zap, Headphones, Sparkles } from "lucide-react";
-import { FadeUp, Stagger, StaggerItem } from "@/components/motion/FadeUp";
+import { Stagger, StaggerItem } from "@/components/motion/FadeUp";
 
 const BADGES = [
   { icon: ShieldCheck, title: "Plată securizată", desc: "Prin Shopify, 3D Secure, TLS 1.3." },
