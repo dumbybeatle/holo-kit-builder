@@ -46,7 +46,7 @@ function Page() {
         <li><strong>Resend Inc.</strong> — trimiterea email-urilor tranzactionale si de marketing.</li>
         <li><strong>Google LLC</strong> — Google Analytics 4 (doar cu consimtamant), Google Sheets pentru evidenta lead-urilor.</li>
         <li><strong>ElevenLabs</strong> — generarea vocilor pentru testimoniale (nu se trimit date personale ale utilizatorilor).</li>
-        <li><strong>ANAF, contabilitate</strong> — cand exista obligatie legala.</li>
+        
       </ul>
 
       <h2>5. Transferuri in afara UE</h2>
