@@ -37,8 +37,9 @@ function Page() {
         <li>Este interzisa revanzarea, redistribuirea publica sau incorporarea sabloanelor intr-un produs concurent.</li>
       </ul>
 
-      <h2>5. Dreptul de renuntare (retur)</h2>
-      <p>Vezi detaliat in <a href="/retur">Politica de retur</a>. Pentru produsele digitale livrate imediat, dreptul legal de retragere de 14 zile inceteaza in momentul in care clientul a bifat acordul expres pentru inceperea livrarii (conform OUG 34/2014 si Directivei 2011/83/UE, art. 16 lit. m). Oferim totusi o garantie de satisfactie de 14 zile la aprecierea noastra, in conditiile din Politica de retur.</p>
+      <h2>5. Dreptul de retragere (produs digital)</h2>
+      <p>Conform art. 16 lit. m din <strong>OUG 34/2014</strong> (transpunere a Directivei 2011/83/UE), consumatorul <strong>nu isi mai poate exercita dreptul de retragere de 14 zile</strong> pentru continut digital care nu este furnizat pe un suport material, daca executarea a inceput cu acordul prealabil expres al consumatorului. La checkout, cumparatorul bifeaza acordul expres pentru livrarea imediata a produsului digital. Prin urmare, <strong>nu oferim garantie comerciala si nu acceptam retururi</strong>. Detalii in <a href="/retur">Politica de retragere</a>.</p>
+
 
       <h2>6. Raspundere</h2>
       <p>Rezultatele obtinute prin folosirea materialelor depind de contextul si efortul cumparatorului. Nu garantam un anumit numar de clienti sau o crestere concreta de vanzari.</p>
