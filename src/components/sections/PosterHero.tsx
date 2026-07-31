@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { BigDoodles, type BigDoodleItem } from "@/components/motion/BigDoodles";
+import { TemplateWall } from "@/components/motion/TemplateWall";
 
 const DOODLES: BigDoodleItem[] = [
   { name: "Pizza", top: "6%", left: "-3%", size: 210, rotate: -12, color: "var(--pop-red)" },
@@ -15,6 +16,7 @@ export function PosterHero() {
   return (
     <section className="relative overflow-hidden bg-[color:var(--paper)] pt-16 pb-14 sm:pt-24">
       <div className="paper-grid absolute inset-0 opacity-70" aria-hidden />
+      <TemplateWall opacity={0.09} />
       <BigDoodles items={DOODLES} opacity={0.9} />
 
       {/* blob de culoare */}
