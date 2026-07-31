@@ -34,7 +34,7 @@ function Page() {
       <h2>3. Scopurile si temeiul legal</h2>
       <ul>
         <li>Executarea comenzii si livrarea produsului — <em>temei: executarea contractului</em>.</li>
-        <li>Emitere factura si obligatii contabile/fiscale — <em>temei: obligatie legala</em>.</li>
+
         <li>Trimiterea de mostre si comunicari comerciale — <em>temei: consimtamant</em>, retractabil oricand.</li>
         <li>Analytics anonimizat pentru imbunatatirea site-ului — <em>temei: consimtamant</em>.</li>
         <li>Suport clienti — <em>temei: interes legitim</em>.</li>
