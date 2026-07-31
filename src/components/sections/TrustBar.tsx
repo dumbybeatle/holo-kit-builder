@@ -30,9 +30,6 @@ export function TrustBar() {
             );
           })}
         </Stagger>
-        <FadeUp className="mt-6 text-center text-[11px] text-muted-warm">
-          *Garanția se aplică conform Politicii de retur. Produs digital — a se consulta secțiunea despre livrarea imediată.
-        </FadeUp>
       </div>
     </section>
   );
