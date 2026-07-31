@@ -3,7 +3,7 @@ import { CreditCard, MousePointerClick, Download } from "lucide-react";
 
 const STEPS = [
   { icon: MousePointerClick, title: "1. Alegi pachetul", desc: "Basic, Pro sau Premium — comparație transparentă, fără costuri ascunse." },
-  { icon: CreditCard, title: "2. Plătești securizat", desc: "Prin Shopify: card, Google Pay, Apple Pay. Facturare cu TVA emisă automat." },
+  { icon: CreditCard, title: "2. Plătești securizat", desc: "Prin Shopify: card, Google Pay, Apple Pay. Plată o singură dată." },
   { icon: Download, title: "3. Descarci instant", desc: "Primești pe email link-urile Canva + arhiva zip cu toate fișierele." },
 ];
 
