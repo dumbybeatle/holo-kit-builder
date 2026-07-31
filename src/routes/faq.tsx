@@ -7,7 +7,7 @@ export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       { title: "Întrebări frecvente — Restaurant Marketing Kit" },
-      { name: "description", content: "Răspunsuri la cele mai frecvente întrebări: livrare, licență, retur, TVA." },
+      { name: "description", content: "Răspunsuri la cele mai frecvente întrebări: livrare, licență, formate." },
       { property: "og:title", content: "Întrebări frecvente" },
       { property: "og:description", content: "Tot ce trebuie să știi despre pachet." },
       { property: "og:type", content: "website" },

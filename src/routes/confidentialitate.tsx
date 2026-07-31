@@ -26,7 +26,7 @@ function Page() {
       <h2>2. Ce date colectam</h2>
       <ul>
         <li><strong>Date de contact:</strong> nume, email, telefon (cand ni le oferi prin formular sau la comanda).</li>
-        <li><strong>Date de facturare:</strong> denumire firma, CUI, adresa (la comanda).</li>
+        
         <li><strong>Date de plata:</strong> procesate direct de Shopify si procesatorii sai — nu stocam date de card.</li>
         <li><strong>Date tehnice:</strong> adresa IP, tipul de browser, cookies (cu consimtamant, vezi <a href="/cookies">Politica de cookies</a>).</li>
       </ul>
@@ -34,7 +34,7 @@ function Page() {
       <h2>3. Scopurile si temeiul legal</h2>
       <ul>
         <li>Executarea comenzii si livrarea produsului — <em>temei: executarea contractului</em>.</li>
-        <li>Emitere factura si obligatii contabile/fiscale — <em>temei: obligatie legala</em>.</li>
+
         <li>Trimiterea de mostre si comunicari comerciale — <em>temei: consimtamant</em>, retractabil oricand.</li>
         <li>Analytics anonimizat pentru imbunatatirea site-ului — <em>temei: consimtamant</em>.</li>
         <li>Suport clienti — <em>temei: interes legitim</em>.</li>
@@ -46,7 +46,7 @@ function Page() {
         <li><strong>Resend Inc.</strong> — trimiterea email-urilor tranzactionale si de marketing.</li>
         <li><strong>Google LLC</strong> — Google Analytics 4 (doar cu consimtamant), Google Sheets pentru evidenta lead-urilor.</li>
         <li><strong>ElevenLabs</strong> — generarea vocilor pentru testimoniale (nu se trimit date personale ale utilizatorilor).</li>
-        <li><strong>ANAF, contabilitate</strong> — cand exista obligatie legala.</li>
+        
       </ul>
 
       <h2>5. Transferuri in afara UE</h2>
@@ -54,7 +54,6 @@ function Page() {
 
       <h2>6. Perioada de pastrare</h2>
       <ul>
-        <li>Date de facturare: 10 ani (obligatie fiscala).</li>
         <li>Date de contact / marketing: pana la retragerea consimtamantului sau maxim 3 ani de la ultima interactiune.</li>
         <li>Logs tehnice: 12 luni.</li>
       </ul>

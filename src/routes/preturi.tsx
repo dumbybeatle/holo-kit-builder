@@ -9,7 +9,7 @@ export const Route = createFileRoute("/preturi")({
   head: () => ({
     meta: [
       { title: "Prețuri — Restaurant Marketing Kit RO (199 / 349 / 499 lei)" },
-      { name: "description", content: "Trei pachete: Basic 199 lei, Pro 349 lei, Premium 499 lei. Plată o singură dată, fără abonament, cu factură TVA. Garanție 14 zile." },
+      { name: "description", content: "Trei pachete: Starter 199 lei, Pro 499 lei, Studio 899 lei. Plătești o singură dată, fără abonament, livrare instant." },
       { property: "og:title", content: "Prețuri — de la 199 lei, plată unică" },
       { property: "og:description", content: "Basic, Pro sau Premium — alege ce se potrivește localului tău." },
       { property: "og:url", content: "/preturi" },

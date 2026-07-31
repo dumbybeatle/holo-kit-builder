@@ -1,11 +1,11 @@
-import { ShieldCheck, Zap, Receipt, Undo2 } from "lucide-react";
-import { FadeUp, Stagger, StaggerItem } from "@/components/motion/FadeUp";
+import { ShieldCheck, Zap, Headphones, Sparkles } from "lucide-react";
+import { Stagger, StaggerItem } from "@/components/motion/FadeUp";
 
 const BADGES = [
   { icon: ShieldCheck, title: "Plată securizată", desc: "Prin Shopify, 3D Secure, TLS 1.3." },
   { icon: Zap, title: "Livrare instant", desc: "Primești fișierele imediat după plată." },
-  { icon: Undo2, title: "Garanție 14 zile", desc: "Banii înapoi dacă nu ești mulțumit*." },
-  { icon: Receipt, title: "Facturare cu TVA", desc: "Firmă românească, factură emisă automat." },
+  { icon: Headphones, title: "Suport în română", desc: "Răspundem la orice întrebare pe email." },
+  { icon: Sparkles, title: "Update-uri gratuite", desc: "Noi șabloane adăugate în timp, fără costuri ascunse." },
 ];
 
 export function TrustBar() {
@@ -30,9 +30,6 @@ export function TrustBar() {
             );
           })}
         </Stagger>
-        <FadeUp className="mt-6 text-center text-[11px] text-muted-warm">
-          *Garanția se aplică conform Politicii de retur. Produs digital — a se consulta secțiunea despre livrarea imediată.
-        </FadeUp>
       </div>
     </section>
   );
