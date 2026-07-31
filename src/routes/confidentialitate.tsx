@@ -54,7 +54,6 @@ function Page() {
 
       <h2>6. Perioada de pastrare</h2>
       <ul>
-        <li>Date de facturare: 10 ani (obligatie fiscala).</li>
         <li>Date de contact / marketing: pana la retragerea consimtamantului sau maxim 3 ani de la ultima interactiune.</li>
         <li>Logs tehnice: 12 luni.</li>
       </ul>
