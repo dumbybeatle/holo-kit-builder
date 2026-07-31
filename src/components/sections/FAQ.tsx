@@ -16,12 +16,12 @@ const ITEMS = [
     a: "Starter și Pro sunt licențiate pentru un singur local. Studio include licență pentru 5 locații.",
   },
   {
-    q: "Există garanție?",
-    a: "Da — 14 zile, banii înapoi dacă nu ești mulțumit. Fără întrebări, doar un email.",
+    q: "În ce format primesc fișierele?",
+    a: "PDF + șabloane Canva editabile. Le deschizi direct din browser, fără software plătit.",
   },
   {
-    q: "Primesc facturare cu TVA?",
-    a: "Da. Firmă românească, factură emisă automat după plată.",
+    q: "Aparate pentru orice tip de local?",
+    a: "Da. Restaurant, cafenea, pizzerie, bar, patiserie — toate template-urile sunt adaptabile ușor.",
   },
 ];
 
