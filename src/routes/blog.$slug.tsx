@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/layout/PageShell";
 import { Prose } from "@/components/blog/Prose";
-import { getPost, relatedPosts } from "@/lib/blog";
+import { getPost, relatedPosts, type BlogPost } from "@/lib/blog";
 
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
@@ -66,7 +66,7 @@ function NotFound() {
 }
 
 function Page() {
-  const { post, related } = Route.useLoaderData();
+  const { post, related } = Route.useLoaderData() as { post: BlogPost; related: BlogPost[] };
 
   return (
     <PageShell>
