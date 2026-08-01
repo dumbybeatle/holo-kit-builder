@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Restaurant Marketing Kit România — 1.000+ șabloane Canva pentru HoReCa" },
-      { name: "description", content: "50 modele meniuri, 365 postări, flyere, calendar marketing și AI Prompt Pack. Un an întreg de materiale pentru restaurantul tău. Livrare instant, de la 199 lei." },
+      { name: "description", content: "50 modele meniuri, 365 postări, flyere, calendar marketing și AI Prompt Pack. Un an întreg de materiale pentru restaurantul tău. Livrare instant, de la 399 lei." },
       { name: "author", content: "Restaurant Marketing Kit RO" },
       { property: "og:title", content: "Restaurant Marketing Kit România — 1.000+ șabloane Canva pentru HoReCa" },
       { property: "og:description", content: "50 modele meniuri, 365 postări, flyere, calendar marketing și AI Prompt Pack. Un an întreg de materiale pentru restaurantul tău. Livrare instant, de la 199 lei." },
