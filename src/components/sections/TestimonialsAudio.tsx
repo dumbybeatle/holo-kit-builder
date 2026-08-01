@@ -33,7 +33,7 @@ const TESTIMONIALS: Testimonial[] = [
     city: "Iași",
     voiceId: "IKne3meq5aSn9XLyUdCD",
     quote:
-      "Am cumpărat pachetul Premium și în două săptămâni am avut deja creștere de comenzi din livrare. Postările sunt exact în stilul nostru.",
+      "Am cumpărat pachetul Pro și în două săptămâni am avut deja creștere de comenzi din livrare. Postările sunt exact în stilul nostru.",
   },
   {
     name: "Elena Marin",
