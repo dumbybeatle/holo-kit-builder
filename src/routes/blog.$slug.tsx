@@ -120,8 +120,7 @@ function Page() {
               </p>
             </div>
             <Link
-              to="/"
-              hash="pachete"
+              to="/preturi"
               className="hard-card-sm shrink-0 bg-[color:var(--pop-lime)] px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]"
             >
               Vezi pachetele →
