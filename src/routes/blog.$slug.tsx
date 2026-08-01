@@ -1,91 +1,166 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/layout/PageShell";
-import { BLOG_POSTS } from "@/lib/blog";
+import { Prose } from "@/components/blog/Prose";
+import { getPost, relatedPosts, type BlogPost } from "@/lib/blog";
+
+const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
-    const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+    const post = getPost(params.slug);
     if (!post) throw notFound();
-    return post;
+    return { post, related: relatedPosts(params.slug) };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [] };
+    if (!loaderData)
+      return {
+        meta: [{ title: "Articol indisponibil — Blog" }, { name: "robots", content: "noindex" }],
+      };
+    const { post } = loaderData;
     return {
       meta: [
-        { title: `${loaderData.title} — Blog` },
-        { name: "description", content: loaderData.excerpt },
-        { property: "og:title", content: loaderData.title },
-        { property: "og:description", content: loaderData.excerpt },
+        { title: `${post.title} — Blog HoReCa` },
+        { name: "description", content: post.excerpt },
+        { property: "og:title", content: post.title },
+        { property: "og:description", content: post.excerpt },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: `/blog/${loaderData.slug}` }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: loaderData.title,
-          description: loaderData.excerpt,
-          datePublished: loaderData.date,
-          author: { "@type": "Organization", name: "Restaurant Marketing Kit RO" },
-        }),
-      }],
+      links: [{ rel: "canonical", href: `/blog/${post.slug}` }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.iso,
+            articleSection: post.category,
+            author: { "@type": "Organization", name: "Restaurant Marketing Kit RO" },
+          }),
+        },
+      ],
     };
   },
   component: Page,
-  notFoundComponent: () => (
+  notFoundComponent: NotFound,
+});
+
+function NotFound() {
+  return (
     <PageShell>
       <div className="mx-auto max-w-2xl px-6 py-32 text-center">
-        <h1 className="text-4xl font-semibold tracking-tight text-foreground">Articol negăsit</h1>
-        <Link to="/blog" className="mt-8 inline-block text-[color:var(--accent)] hover:underline">
+        <h1 className="font-condensed text-[48px] font-bold uppercase tracking-tight text-[color:var(--ink0)]">
+          Articol negăsit
+        </h1>
+        <Link
+          to="/blog"
+          className="hard-card-sm mt-8 inline-block bg-[color:var(--pop-lime)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]"
+        >
           ← Înapoi la blog
         </Link>
       </div>
     </PageShell>
-  ),
-});
+  );
+}
 
 function Page() {
-  const post = Route.useLoaderData();
-  const paras = post.body.split("\n\n");
+  const { post, related } = Route.useLoaderData() as { post: BlogPost; related: BlogPost[] };
 
   return (
     <PageShell>
-      <article className="bg-background pt-20 pb-24 sm:pt-28">
-        <div className="mx-auto max-w-[720px] px-6">
+      <article className="relative overflow-hidden bg-[color:var(--paper)] pt-16 pb-20 sm:pt-24">
+        <div className="paper-grid absolute inset-0 opacity-50" aria-hidden />
+
+        {/* Header */}
+        <header className="relative z-10 mx-auto max-w-[760px] px-6">
           <Link
             to="/blog"
-            className="text-[13px] font-medium text-[color:var(--accent)] hover:underline"
+            className="text-[12px] font-bold uppercase tracking-[0.16em] text-[color:var(--ink0)]/60 hover:text-[color:var(--ink0)]"
           >
             ← Blog
           </Link>
 
-          <p className="mt-8 text-[13px] font-medium uppercase tracking-wider text-[color:var(--accent)]">
+          <p className="hard-card-sm mt-7 inline-block -rotate-1 bg-[color:var(--pop-mint)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]">
             {post.category}
           </p>
-          <h1 className="mt-3 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[56px]">
+
+          <h1 className="mt-5 font-condensed text-[clamp(34px,6.5vw,68px)] font-bold uppercase leading-[0.92] tracking-[-0.03em] text-[color:var(--ink0)]">
             {post.title}
           </h1>
-          <p className="mt-4 text-[13px] text-foreground/50">
-            {post.date} · {post.readTime} min lectură
+
+          <p className="mt-5 text-[19px] leading-relaxed text-[color:var(--ink0)]/70">
+            {post.excerpt}
           </p>
 
-          <div className="mt-12 space-y-6 text-[17px] leading-[1.7] text-foreground/80">
-            {paras.map((para: string, i: number) => (
-              <p key={i} className="whitespace-pre-line">
-                {para}
-              </p>
-            ))}
+          <div className="mt-7 flex flex-wrap items-center gap-3 border-y-2 border-[color:var(--ink0)] py-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/70">
+            <span>{post.author}</span>
+            <span aria-hidden>·</span>
+            <span>{post.date}</span>
+            <span aria-hidden>·</span>
+            <span>{post.readTime} min lectură</span>
           </div>
+        </header>
 
-          <div className="mt-16 border-t border-black/[0.08] pt-8">
-            <Link to="/blog" className="text-[color:var(--accent)] hover:underline">
-              ← Toate articolele
+        {/* Body */}
+        <div className="relative z-10 mx-auto mt-10 max-w-[720px] px-6">
+          <Prose body={post.body} />
+        </div>
+
+        {/* CTA */}
+        <div className="relative z-10 mx-auto mt-16 max-w-[760px] px-6">
+          <div className="hard-card flex flex-col gap-5 bg-[color:var(--pop-blue)] p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-condensed text-[28px] font-bold uppercase leading-none tracking-tight text-[color:var(--paper)]">
+                Vrei materialele deja făcute?
+              </h2>
+              <p className="mt-2 max-w-[420px] text-[15px] leading-relaxed text-[color:var(--paper)]/80">
+                Meniuri, postări, afișe și campanii — șabloane editabile pentru localul tău.
+              </p>
+            </div>
+            <Link
+              to="/preturi"
+              className="hard-card-sm shrink-0 bg-[color:var(--pop-lime)] px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]"
+            >
+              Vezi pachetele →
             </Link>
           </div>
         </div>
       </article>
+
+      {/* Related */}
+      {related.length > 0 && (
+        <section className="bg-[color:var(--paper)] pb-24">
+          <div className="mx-auto max-w-[1100px] px-6">
+            <h2 className="mb-8 border-b-2 border-[color:var(--ink0)] pb-3 font-condensed text-[22px] font-bold uppercase tracking-tight text-[color:var(--ink0)]">
+              Citește mai departe
+            </h2>
+            <ul className="grid gap-6 sm:grid-cols-3">
+              {related.map((p, i) => (
+                <li key={p.slug}>
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: p.slug }}
+                    className="hard-card flex h-full flex-col p-6 transition hover:-translate-y-1"
+                    style={{ background: POP[i % 4] }}
+                  >
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/60">
+                      {p.category}
+                    </p>
+                    <h3 className="mt-3 font-condensed text-[22px] font-bold uppercase leading-[0.95] tracking-tight text-[color:var(--ink0)]">
+                      {p.title}
+                    </h3>
+                    <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/55">
+                      {p.readTime} min lectură
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }
