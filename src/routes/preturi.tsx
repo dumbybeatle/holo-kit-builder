@@ -8,10 +8,10 @@ export const Route = createFileRoute("/preturi")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Prețuri — Restaurant Marketing Kit RO (199 / 349 / 499 lei)" },
-      { name: "description", content: "Trei pachete: Starter 199 lei, Pro 499 lei, Studio 899 lei. Plătești o singură dată, fără abonament, livrare instant." },
-      { property: "og:title", content: "Prețuri — de la 199 lei, plată unică" },
-      { property: "og:description", content: "Basic, Pro sau Premium — alege ce se potrivește localului tău." },
+      { title: "Prețuri — Restaurant Marketing Kit RO (399 / 899 / 1999 lei)" },
+      { name: "description", content: "Trei pachete: Starter 399 lei, Pro 899 lei, Studio 1999 lei. Plătești o singură dată, fără abonament, livrare instant." },
+      { property: "og:title", content: "Prețuri — de la 399 lei, plată unică" },
+      { property: "og:description", content: "Starter, Pro sau Studio — alege ce se potrivește localului tău." },
       { property: "og:url", content: "/preturi" },
     ],
     links: [{ rel: "canonical", href: "/preturi" }],
@@ -24,9 +24,9 @@ export const Route = createFileRoute("/preturi")({
         description: "Sistem complet de marketing pentru HoReCa: 1.000+ fișiere editabile.",
         brand: { "@type": "Brand", name: "Restaurant Marketing Kit RO" },
         offers: [
-          { "@type": "Offer", name: "Basic", price: "199", priceCurrency: "RON" },
-          { "@type": "Offer", name: "Pro", price: "349", priceCurrency: "RON" },
-          { "@type": "Offer", name: "Premium", price: "499", priceCurrency: "RON" },
+          { "@type": "Offer", name: "Starter", price: "399", priceCurrency: "RON" },
+          { "@type": "Offer", name: "Pro", price: "899", priceCurrency: "RON" },
+          { "@type": "Offer", name: "Studio", price: "1999", priceCurrency: "RON" },
         ],
         aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "187" },
       }),
