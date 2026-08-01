@@ -429,7 +429,7 @@ export function getPost(slug: string) {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
 
-export function relatedPosts(slug: string, limit = 3) {
+export function relatedPosts(slug: string, limit = 3): BlogPost[] {
   const post = getPost(slug);
   if (!post) return [];
   const sameCat = BLOG_POSTS.filter((p) => p.slug !== slug && p.category === post.category);
