@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Meniuri, postări, reels, flyere și un calendar de campanii pe 12 luni pentru restaurante. Livrare instant, de la 199 lei.",
+          "Meniuri, postări, reels, flyere și un calendar de campanii pe 12 luni pentru restaurante. Livrare instant, de la 399 lei.",
       },
       { property: "og:title", content: "Vindem marketing pentru HoReCa — Restaurant Marketing Kit" },
       {
