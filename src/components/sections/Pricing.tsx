@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 const PLANS = [
   {
     name: "Starter",
-    price: "199",
+    price: "399",
     tagline: "Pentru un singur local",
     features: [
       "50 meniuri editabile în Canva",
@@ -18,7 +18,7 @@ const PLANS = [
   },
   {
     name: "Pro",
-    price: "499",
+    price: "899",
     tagline: "Un an complet — cel mai ales",
     features: [
       "Toate cele din Starter",
@@ -33,7 +33,7 @@ const PLANS = [
   },
   {
     name: "Studio",
-    price: "899",
+    price: "1999",
     tagline: "Pentru grupuri de restaurante",
     features: [
       "Toate cele din Pro",
