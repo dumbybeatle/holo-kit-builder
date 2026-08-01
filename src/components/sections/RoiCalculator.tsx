@@ -5,7 +5,7 @@ export function RoiCalculator() {
   const [postsPerMonth, setPostsPerMonth] = useState(20);
   const [designerRate, setDesignerRate] = useState(80);
   const yearlyCost = postsPerMonth * 12 * designerRate;
-  const savings = Math.max(0, yearlyCost - 349);
+  const savings = Math.max(0, yearlyCost - 899);
 
   return (
     <section className="py-24">
