@@ -136,8 +136,17 @@ function Page() {
                   </p>
                 </div>
                 <div className="flex flex-col items-start gap-4 md:items-end">
+                  <img
+                    src={coverFor(featured.slug)}
+                    alt={featured.title}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="hard-card-sm w-full object-cover"
+                  />
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--paper)]/70">
-                    {featured.date} · {featured.readTime} min
+                    {featured.date} · {featured.readTime} min · ♥ {likes[featured.slug] ?? 0} ·{" "}
+                    {comments[featured.slug] ?? 0} comentarii
                   </p>
                   <span className="hard-card-sm bg-[color:var(--pop-lime)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)] transition group-hover:-translate-y-0.5">
                     Citește articolul →
