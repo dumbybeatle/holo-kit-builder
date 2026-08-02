@@ -1,7 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog";
+import { coverFor } from "@/lib/blog-covers";
+import { fetchCommentCounts, fetchLikeCounts } from "@/lib/blog-social";
 
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
@@ -40,6 +43,14 @@ function Page() {
 
   const setCat = (c?: string) =>
     navigate({ search: () => ({ categorie: c }), resetScroll: false });
+
+  const [likes, setLikes] = useState<Record<string, number>>({});
+  const [comments, setComments] = useState<Record<string, number>>({});
+  useEffect(() => {
+    const slugs = BLOG_POSTS.map((p) => p.slug);
+    fetchLikeCounts(slugs).then(setLikes).catch(() => {});
+    fetchCommentCounts(slugs).then(setComments).catch(() => {});
+  }, []);
 
   return (
     <PageShell>
@@ -125,8 +136,17 @@ function Page() {
                   </p>
                 </div>
                 <div className="flex flex-col items-start gap-4 md:items-end">
+                  <img
+                    src={coverFor(featured.slug)}
+                    alt={featured.title}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="hard-card-sm w-full object-cover"
+                  />
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--paper)]/70">
-                    {featured.date} · {featured.readTime} min
+                    {featured.date} · {featured.readTime} min · ♥ {likes[featured.slug] ?? 0} ·{" "}
+                    {comments[featured.slug] ?? 0} comentarii
                   </p>
                   <span className="hard-card-sm bg-[color:var(--pop-lime)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)] transition group-hover:-translate-y-0.5">
                     Citește articolul →
@@ -164,24 +184,35 @@ function Page() {
                 <Link
                   to="/blog/$slug"
                   params={{ slug: p.slug }}
-                  className="hard-card group flex h-full flex-col p-7"
+                  className="hard-card group flex h-full flex-col overflow-hidden"
                   style={{ background: POP[i % 4] }}
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/60">
-                    {p.category}
-                  </p>
-                  <h3 className="mt-3 font-condensed text-[26px] font-bold uppercase leading-[0.95] tracking-tight text-[color:var(--ink0)]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-[14px] leading-relaxed text-[color:var(--ink0)]/75">
-                    {p.excerpt}
-                  </p>
-                  <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/55">
-                    {p.date} · {p.readTime} min lectură
-                  </p>
-                  <span className="mt-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)] underline decoration-2 underline-offset-4">
-                    Citește →
-                  </span>
+                  <img
+                    src={coverFor(p.slug)}
+                    alt={p.title}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="h-[170px] w-full border-b-2 border-[color:var(--ink0)] object-cover"
+                  />
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]/60">
+                      {p.category}
+                    </p>
+                    <h3 className="mt-3 font-condensed text-[26px] font-bold uppercase leading-[0.95] tracking-tight text-[color:var(--ink0)]">
+                      {p.title}
+                    </h3>
+                    <p className="mt-3 flex-1 text-[14px] leading-relaxed text-[color:var(--ink0)]/75">
+                      {p.excerpt}
+                    </p>
+                    <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/55">
+                      {p.date} · {p.readTime} min · ♥ {likes[p.slug] ?? 0} ·{" "}
+                      {comments[p.slug] ?? 0} com.
+                    </p>
+                    <span className="mt-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)] underline decoration-2 underline-offset-4">
+                      Citește →
+                    </span>
+                  </div>
                 </Link>
               </motion.li>
             ))}
