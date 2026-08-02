@@ -147,7 +147,13 @@ function Page() {
             </Link>
           </div>
         </div>
+
+        {/* Comments */}
+        <div className="relative z-10">
+          <CommentSection slug={post.slug} />
+        </div>
       </article>
+
 
       {/* Related */}
       {related.length > 0 && (
