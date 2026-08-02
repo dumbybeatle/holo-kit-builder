@@ -105,10 +105,28 @@ function Page() {
           </div>
         </header>
 
+        {/* Cover */}
+        <figure className="relative z-10 mx-auto mt-10 max-w-[900px] px-6">
+          <img
+            src={coverFor(post.slug)}
+            alt={post.title}
+            width={1280}
+            height={800}
+            className="hard-card w-full object-cover"
+          />
+        </figure>
+
         {/* Body */}
         <div className="relative z-10 mx-auto mt-10 max-w-[720px] px-6">
           <Prose body={post.body} />
         </div>
+
+        {/* Reactions */}
+        <div className="relative z-10 mx-auto mt-10 flex max-w-[720px] flex-wrap items-center gap-3 px-6">
+          <LikeButton slug={post.slug} />
+          <ShareButton title={post.title} />
+        </div>
+
 
         {/* CTA */}
         <div className="relative z-10 mx-auto mt-16 max-w-[760px] px-6">
