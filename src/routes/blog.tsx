@@ -1,7 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog";
+import { coverFor } from "@/lib/blog-covers";
+import { fetchCommentCounts, fetchLikeCounts } from "@/lib/blog-social";
 
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
