@@ -1,6 +1,8 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/layout/PageShell";
 import { Prose } from "@/components/blog/Prose";
+import { LikeButton, ShareButton, CommentSection } from "@/components/blog/Interactions";
+import { coverFor } from "@/lib/blog-covers";
 import { getPost, relatedPosts, type BlogPost } from "@/lib/blog";
 
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
