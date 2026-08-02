@@ -64,7 +64,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      toggle_blog_like: {
+        Args: { _post_slug: string; _visitor_id: string }
+        Returns: {
+          liked: boolean
+          likes_count: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
