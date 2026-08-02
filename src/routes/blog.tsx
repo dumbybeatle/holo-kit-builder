@@ -44,6 +44,14 @@ function Page() {
   const setCat = (c?: string) =>
     navigate({ search: () => ({ categorie: c }), resetScroll: false });
 
+  const [likes, setLikes] = useState<Record<string, number>>({});
+  const [comments, setComments] = useState<Record<string, number>>({});
+  useEffect(() => {
+    const slugs = BLOG_POSTS.map((p) => p.slug);
+    fetchLikeCounts(slugs).then(setLikes).catch(() => {});
+    fetchCommentCounts(slugs).then(setComments).catch(() => {});
+  }, []);
+
   return (
     <PageShell>
       {/* Header */}
