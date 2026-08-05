@@ -9,9 +9,8 @@ import { fetchCommentCounts, fetchLikeCounts } from "@/lib/blog-social";
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
 export const Route = createFileRoute("/blog")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    categorie: typeof search.categorie === "string" ? search.categorie : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { categorie?: string } =>
+    typeof search.categorie === "string" ? { categorie: search.categorie } : {},
   component: Page,
   head: () => ({
     meta: [
