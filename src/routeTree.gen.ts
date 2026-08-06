@@ -22,6 +22,7 @@ import { Route as CeIncludeRouteImport } from './routes/ce-include'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AnpcRouteImport } from './routes/anpc'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as ApiPublicLeadRouteImport } from './routes/api/public/lead'
@@ -91,6 +92,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -123,12 +129,12 @@ export interface FileRoutesByFullPath {
   '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anpc': typeof AnpcRoute
-  '/blog': typeof BlogRouteWithChildren
   '/ce-include': typeof CeIncludeRoute
   '/confidentialitate': typeof ConfidentialitateRoute
   '/contact': typeof ContactRoute
@@ -141,6 +147,7 @@ export interface FileRoutesByTo {
   '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesById {
@@ -160,6 +167,7 @@ export interface FileRoutesById {
   '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRouteTypes {
@@ -180,12 +188,12 @@ export interface FileRouteTypes {
     | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
+    | '/blog/'
     | '/api/public/lead'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/anpc'
-    | '/blog'
     | '/ce-include'
     | '/confidentialitate'
     | '/contact'
@@ -198,6 +206,7 @@ export interface FileRouteTypes {
     | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
+    | '/blog'
     | '/api/public/lead'
   id:
     | '__root__'
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
+    | '/blog/'
     | '/api/public/lead'
   fileRoutesById: FileRoutesById
 }
@@ -330,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -356,10 +373,12 @@ declare module '@tanstack/react-router' {
 
 interface BlogRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 const BlogRouteChildren: BlogRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
