@@ -10,6 +10,13 @@ export const CHECKOUT_URLS: Record<Plan, string> = {
   premium: "https://your-store.myshopify.com/cart/PREMIUM_VARIANT_ID:1",
 };
 
+/** Returns a real checkout URL, or null while the Shopify links are placeholders. */
+export function getCheckoutUrl(plan: Plan): string | null {
+  const url = CHECKOUT_URLS[plan];
+  if (!url || url.includes("your-store.myshopify.com") || url.includes("VARIANT_ID")) return null;
+  return url;
+}
+
 export const COMPANY = {
   name: "[COMPLETEAZĂ] SRL",
   cui: "[COMPLETEAZĂ CUI]",
