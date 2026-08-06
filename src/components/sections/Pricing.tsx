@@ -1,5 +1,8 @@
 import { motion } from "motion/react";
+import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
+import { getCheckoutUrl, type Plan } from "@/lib/shopify";
+
 
 const PLANS = [
   {
