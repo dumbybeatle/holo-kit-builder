@@ -208,7 +208,7 @@
   font-weight: 600;
   line-height: 1.2;
   border-radius: 999px;
-  color: var(--ink0, #111);
+  color: #fff;
   background: var(--accent);
   border: 1px solid transparent;
   transition: transform 0.2s ease, opacity 0.2s ease;
