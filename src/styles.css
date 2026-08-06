@@ -199,6 +199,41 @@
   color: var(--accent);
 }
 
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  &:hover { transform: translateY(-1px); opacity: 0.92; }
+}
+
+@utility btn-ghost-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 999px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  transition: transform 0.2s ease, background 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+  }
+}
+
 @keyframes marquee-x {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
