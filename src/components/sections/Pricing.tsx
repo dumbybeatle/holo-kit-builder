@@ -7,6 +7,7 @@ import { getCheckoutUrl, type Plan } from "@/lib/shopify";
 const PLANS = [
   {
     name: "Starter",
+    plan: "basic" as Plan,
     price: "399",
     tagline: "Pentru un singur local",
     features: [
@@ -21,6 +22,7 @@ const PLANS = [
   },
   {
     name: "Pro",
+    plan: "pro" as Plan,
     price: "899",
     tagline: "Un an complet — cel mai ales",
     features: [
@@ -36,6 +38,7 @@ const PLANS = [
   },
   {
     name: "Studio",
+    plan: "premium" as Plan,
     price: "1999",
     tagline: "Pentru grupuri de restaurante",
     features: [
@@ -108,13 +111,23 @@ export function Pricing() {
                 ))}
               </ul>
 
-              <a
-                href="#"
-                className="hard-card-sm mt-8 inline-flex items-center justify-center px-5 py-3 text-[14px] font-bold uppercase tracking-wide text-[color:var(--ink0)] transition-transform hover:-translate-y-0.5"
-                style={{ background: p.color }}
-              >
-                {p.cta}
-              </a>
+              {getCheckoutUrl(p.plan) ? (
+                <a
+                  href={getCheckoutUrl(p.plan)!}
+                  className="hard-card-sm mt-8 inline-flex items-center justify-center px-5 py-3 text-[14px] font-bold uppercase tracking-wide text-[color:var(--ink0)] transition-transform hover:-translate-y-0.5"
+                  style={{ background: p.color }}
+                >
+                  {p.cta}
+                </a>
+              ) : (
+                <Link
+                  to="/contact"
+                  className="hard-card-sm mt-8 inline-flex items-center justify-center px-5 py-3 text-[14px] font-bold uppercase tracking-wide text-[color:var(--ink0)] transition-transform hover:-translate-y-0.5"
+                  style={{ background: p.color }}
+                >
+                  {p.cta}
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>

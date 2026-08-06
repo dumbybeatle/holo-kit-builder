@@ -46,12 +46,13 @@ export function Nav() {
               {l.label}
             </Link>
           ))}
-          <a
-            href="#preturi"
+          <Link
+            to="/"
+            hash="preturi"
             className="hard-card-sm bg-[color:var(--pop-red)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--paper)] transition-transform hover:-translate-y-0.5"
           >
             Cumpără
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -76,13 +77,14 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href="#preturi"
+            <Link
+              to="/"
+              hash="preturi"
               onClick={() => setOpen(false)}
               className="hard-card-sm mt-3 inline-flex justify-center bg-[color:var(--pop-red)] px-4 py-3 text-[13px] font-bold uppercase tracking-wide text-[color:var(--paper)]"
             >
               Cumpără kit-ul
-            </a>
+            </Link>
           </nav>
         </div>
       )}
