@@ -72,11 +72,11 @@ function Page() {
 
   return (
     <PageShell>
-      <article className="relative overflow-hidden bg-[color:var(--paper)] pt-16 pb-20 sm:pt-24">
+      <article className="relative overflow-hidden bg-[color:var(--paper)] pt-12 pb-20 sm:pt-20">
         <div className="paper-grid absolute inset-0 opacity-50" aria-hidden />
 
         {/* Header */}
-        <header className="relative z-10 mx-auto max-w-[760px] px-6">
+        <header className="relative z-10 mx-auto max-w-[760px] px-6 pt-8 sm:pt-12">
           <Link
             to="/blog"
             className="text-[12px] font-bold uppercase tracking-[0.16em] text-[color:var(--ink0)]/60 hover:text-[color:var(--ink0)]"
@@ -84,19 +84,19 @@ function Page() {
             ← Blog
           </Link>
 
-          <p className="hard-card-sm mt-7 inline-block -rotate-1 bg-[color:var(--pop-mint)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]">
+          <p className="hard-card-sm mt-8 inline-block -rotate-1 bg-[color:var(--pop-mint)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--ink0)]">
             {post.category}
           </p>
 
-          <h1 className="mt-5 font-condensed text-[clamp(34px,6.5vw,68px)] font-bold uppercase leading-[0.92] tracking-[-0.03em] text-[color:var(--ink0)]">
+          <h1 className="mt-8 font-condensed text-[clamp(34px,6.5vw,68px)] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[color:var(--ink0)]">
             {post.title}
           </h1>
 
-          <p className="mt-5 text-[19px] leading-relaxed text-[color:var(--ink0)]/70">
+          <p className="mt-6 max-w-[640px] text-[19px] leading-relaxed text-[color:var(--ink0)]/70">
             {post.excerpt}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 border-y-2 border-[color:var(--ink0)] py-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/70">
+          <div className="mt-8 flex flex-wrap items-center gap-3 border-y-2 border-[color:var(--ink0)] py-3 text-[12px] font-bold uppercase tracking-[0.14em] text-[color:var(--ink0)]/70">
             <span>{post.author}</span>
             <span aria-hidden>·</span>
             <span>{post.date}</span>
