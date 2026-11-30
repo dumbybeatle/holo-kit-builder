@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { Pricing } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { TrustBar } from "@/components/sections/TrustBar";
 
 export const Route = createFileRoute("/preturi")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
@@ -12,9 +14,9 @@ export const Route = createFileRoute("/preturi")({
       { name: "description", content: "Trei pachete: Starter 399 lei, Pro 899 lei, Studio 1999 lei. Plătești o singură dată, fără abonament, livrare instant." },
       { property: "og:title", content: "Prețuri — de la 399 lei, plată unică" },
       { property: "og:description", content: "Starter, Pro sau Studio — alege ce se potrivește localului tău." },
-      { property: "og:url", content: "/preturi" },
+      { property: "og:url", content: absUrl("/preturi") },
     ],
-    links: [{ rel: "canonical", href: "/preturi" }],
+    links: [{ rel: "canonical", href: absUrl("/preturi") }],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
@@ -24,11 +26,11 @@ export const Route = createFileRoute("/preturi")({
         description: "Sistem complet de marketing pentru HoReCa: 1.000+ fișiere editabile.",
         brand: { "@type": "Brand", name: "Restaurant Marketing Kit RO" },
         offers: [
-          { "@type": "Offer", name: "Starter", price: "399", priceCurrency: "RON" },
-          { "@type": "Offer", name: "Pro", price: "899", priceCurrency: "RON" },
-          { "@type": "Offer", name: "Studio", price: "1999", priceCurrency: "RON" },
+          { "@type": "Offer", name: "Starter", url: absUrl("/preturi"), availability: "https://schema.org/InStock", price: "399", priceCurrency: "RON" },
+          { "@type": "Offer", name: "Pro", url: absUrl("/preturi"), availability: "https://schema.org/InStock", price: "899", priceCurrency: "RON" },
+          { "@type": "Offer", name: "Studio", url: absUrl("/preturi"), availability: "https://schema.org/InStock", price: "1999", priceCurrency: "RON" },
         ],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "187" },
+        url: absUrl("/preturi"),
       }),
     }],
   }),
@@ -37,7 +39,7 @@ export const Route = createFileRoute("/preturi")({
 function Page() {
   return (
     <PageShell>
-      <Pricing />
+      <Pricing headingAs="h1" />
       <TrustBar />
       <FAQ />
     </PageShell>

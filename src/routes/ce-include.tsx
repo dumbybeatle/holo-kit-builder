@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { Bento } from "@/components/sections/Bento";
 import { MarqueeGallery } from "@/components/sections/Marquee";
@@ -7,6 +8,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { FadeUp } from "@/components/motion/FadeUp";
 
 export const Route = createFileRoute("/ce-include")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
@@ -14,9 +16,9 @@ export const Route = createFileRoute("/ce-include")({
       { name: "description", content: "Detaliat: meniuri editabile, 365 postări, flyere, meniu QR, calendar marketing, foto, texte, AI Prompt Pack și bonusuri pentru restaurantul tău." },
       { property: "og:title", content: "Ce conține pachetul" },
       { property: "og:description", content: "Un sistem complet de marketing pentru HoReCa: peste 1.000 de fișiere editabile." },
-      { property: "og:url", content: "/ce-include" },
+      { property: "og:url", content: absUrl("/ce-include") },
     ],
-    links: [{ rel: "canonical", href: "/ce-include" }],
+    links: [{ rel: "canonical", href: absUrl("/ce-include") }],
   }),
 });
 

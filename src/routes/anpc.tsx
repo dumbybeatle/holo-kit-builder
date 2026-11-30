@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { COMPANY } from "@/lib/shopify";
 
 export const Route = createFileRoute("/anpc")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
       { title: "ANPC si SAL — Restaurant Marketing Kit RO" },
       { name: "description", content: "Informatii ANPC si solutionarea alternativa a litigiilor pentru consumatori." },
       { property: "og:title", content: "ANPC si SAL" },
-      { property: "og:url", content: "/anpc" },
+      { property: "og:url", content: absUrl("/anpc") },
     ],
-    links: [{ rel: "canonical", href: "/anpc" }],
+    links: [{ rel: "canonical", href: absUrl("/anpc") }],
   }),
 });
 

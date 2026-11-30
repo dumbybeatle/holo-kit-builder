@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { COMPANY } from "@/lib/shopify";
 
 export const Route = createFileRoute("/retur")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
       { title: "Politica de retragere — Restaurant Marketing Kit RO" },
       { name: "description", content: "Politica de retragere pentru produs digital livrat imediat. Conform OUG 34/2014, dreptul de retragere nu se aplica." },
       { property: "og:title", content: "Politica de retragere" },
-      { property: "og:url", content: "/retur" },
+      { property: "og:url", content: absUrl("/retur") },
     ],
-    links: [{ rel: "canonical", href: "/retur" }],
+    links: [{ rel: "canonical", href: absUrl("/retur") }],
   }),
 });
 

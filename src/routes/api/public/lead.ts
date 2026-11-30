@@ -9,6 +9,7 @@ const schema = z.object({
 });
 
 export const Route = createFileRoute("/api/public/lead")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

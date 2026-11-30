@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { absUrl, SITE_URL } from "@/lib/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { Prose } from "@/components/blog/Prose";
 import { LikeButton, ShareButton, CommentSection } from "@/components/blog/Interactions";
@@ -8,6 +9,7 @@ import { getPost, relatedPosts, type BlogPost } from "@/lib/blog";
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
 export const Route = createFileRoute("/blog/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const post = getPost(params.slug);
     if (!post) throw notFound();
@@ -27,8 +29,11 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: post.excerpt },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:image", content: absUrl(coverFor(post.slug)) },
+        { name: "twitter:image", content: absUrl(coverFor(post.slug)) },
+        { property: "og:url", content: absUrl(`/blog/${post.slug}`) },
       ],
-      links: [{ rel: "canonical", href: `/blog/${post.slug}` }],
+      links: [{ rel: "canonical", href: absUrl(`/blog/${post.slug}`) }],
       scripts: [
         {
           type: "application/ld+json",
@@ -39,7 +44,9 @@ export const Route = createFileRoute("/blog/$slug")({
             description: post.excerpt,
             datePublished: post.iso,
             articleSection: post.category,
-            author: { "@type": "Organization", name: "Restaurant Marketing Kit RO" },
+            author: { "@type": "Organization", name: "Restaurant Marketing Kit RO", url: SITE_URL },
+            mainEntityOfPage: absUrl(`/blog/${post.slug}`),
+            image: absUrl(coverFor(post.slug)),
           }),
         },
       ],

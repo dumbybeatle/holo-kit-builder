@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { COMPANY } from "@/lib/shopify";
 
 export const Route = createFileRoute("/confidentialitate")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
       { title: "Politica de confidentialitate (GDPR) — Restaurant Marketing Kit RO" },
       { name: "description", content: "Cum colectam, folosim si protejam datele tale personale conform GDPR." },
       { property: "og:title", content: "Politica de confidentialitate" },
-      { property: "og:url", content: "/confidentialitate" },
+      { property: "og:url", content: absUrl("/confidentialitate") },
     ],
-    links: [{ rel: "canonical", href: "/confidentialitate" }],
+    links: [{ rel: "canonical", href: absUrl("/confidentialitate") }],
   }),
 });
 

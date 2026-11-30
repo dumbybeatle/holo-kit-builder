@@ -16,6 +16,7 @@ const ALLOWED_VOICES = new Set([
 ]);
 
 export const Route = createFileRoute("/api/tts")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { PosterHero } from "@/components/sections/PosterHero";
 import { SocialProof } from "@/components/sections/SocialProof";
@@ -12,6 +13,7 @@ import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   component: HomePage,
   head: () => ({
     meta: [
@@ -28,8 +30,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: absUrl("/") },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: absUrl("/") }],
   }),
 });
 

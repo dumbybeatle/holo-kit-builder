@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { COMPANY } from "@/lib/shopify";
 
 export const Route = createFileRoute("/termeni")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
       { title: "Termeni si conditii — Restaurant Marketing Kit RO" },
       { name: "description", content: "Termenii si conditiile de utilizare a site-ului si de cumparare a pachetului." },
       { property: "og:title", content: "Termeni si conditii" },
-      { property: "og:url", content: "/termeni" },
+      { property: "og:url", content: absUrl("/termeni") },
     ],
-    links: [{ rel: "canonical", href: "/termeni" }],
+    links: [{ rel: "canonical", href: absUrl("/termeni") }],
   }),
 });
 

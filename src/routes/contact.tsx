@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Loader2, Check, Mail, Phone, MapPin } from "lucide-react";
@@ -6,6 +7,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { COMPANY } from "@/lib/shopify";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
@@ -14,8 +16,9 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact" },
       { property: "og:description", content: "Răspundem în 24h." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: absUrl("/contact") },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: absUrl("/contact") }],
   }),
 });
 

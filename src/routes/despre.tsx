@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { FadeUp } from "@/components/motion/FadeUp";
 
 export const Route = createFileRoute("/despre")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
@@ -10,9 +12,9 @@ export const Route = createFileRoute("/despre")({
       { name: "description", content: "Suntem o echipă de designeri și consultanți HoReCa care ajută restaurantele din România să arate profesionist fără să plătească o mie de lei pe lună la agenție." },
       { property: "og:title", content: "Despre noi" },
       { property: "og:description", content: "Ce ne motivează și pe cine ajutăm." },
-      { property: "og:url", content: "/despre" },
+      { property: "og:url", content: absUrl("/despre") },
     ],
-    links: [{ rel: "canonical", href: "/despre" }],
+    links: [{ rel: "canonical", href: absUrl("/despre") }],
   }),
 });
 

@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 import { openConsentModal } from "@/lib/consent";
 
 export const Route = createFileRoute("/cookies")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
       { title: "Politica de cookies — Restaurant Marketing Kit RO" },
       { name: "description", content: "Ce sunt cookies-urile pe care le folosim, in ce scop si cum le poti gestiona." },
       { property: "og:title", content: "Politica de cookies" },
-      { property: "og:url", content: "/cookies" },
+      { property: "og:url", content: absUrl("/cookies") },
     ],
-    links: [{ rel: "canonical", href: "/cookies" }],
+    links: [{ rel: "canonical", href: absUrl("/cookies") }],
   }),
 });
 

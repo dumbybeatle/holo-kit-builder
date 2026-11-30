@@ -53,7 +53,7 @@ const PLANS = [
   },
 ];
 
-export function Pricing() {
+export function Pricing({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
   return (
     <section
       id="preturi"
@@ -65,9 +65,9 @@ export function Pricing() {
           <span className="hard-card-sm inline-block rotate-2 bg-[color:var(--pop-blue)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--paper)]">
             Prețuri
           </span>
-          <h2 className="mx-auto mt-6 max-w-[800px] font-condensed text-[clamp(38px,7vw,84px)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-[color:var(--ink0)]">
+          <Heading className="mx-auto mt-6 max-w-[800px] font-condensed text-[clamp(38px,7vw,84px)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-[color:var(--ink0)]">
             O singură plată. Fără abonament. Fără agenție.
-          </h2>
+          </Heading>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">

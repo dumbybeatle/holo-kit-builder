@@ -21,6 +21,7 @@ import { Route as DespreRouteImport } from './routes/despre'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PreturiRouteImport } from './routes/preturi'
 import { Route as ReturRouteImport } from './routes/retur'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermeniRouteImport } from './routes/termeni'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -87,6 +88,11 @@ const ReturRoute = ReturRouteImport.update({
   path: '/retur',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermeniRoute = TermeniRouteImport.update({
   id: '/termeni',
   path: '/termeni',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/preturi': typeof PreturiRoute
   '/retur': typeof ReturRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/preturi': typeof PreturiRoute
   '/retur': typeof ReturRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/preturi': typeof PreturiRoute
   '/retur': typeof ReturRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termeni': typeof TermeniRoute
   '/api/tts': typeof ApiTtsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/preturi'
     | '/retur'
+    | '/sitemap.xml'
     | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/preturi'
     | '/retur'
+    | '/sitemap.xml'
     | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/preturi'
     | '/retur'
+    | '/sitemap.xml'
     | '/termeni'
     | '/api/tts'
     | '/blog/$slug'
@@ -242,6 +254,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   PreturiRoute: typeof PreturiRoute
   ReturRoute: typeof ReturRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermeniRoute: typeof TermeniRoute
   ApiTtsRoute: typeof ApiTtsRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
@@ -333,6 +346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReturRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/termeni': {
       id: '/termeni'
       path: '/termeni'
@@ -396,6 +416,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   PreturiRoute: PreturiRoute,
   ReturRoute: ReturRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermeniRoute: TermeniRoute,
   ApiTtsRoute: ApiTtsRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,

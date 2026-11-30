@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
@@ -9,6 +10,7 @@ import { fetchCommentCounts, fetchLikeCounts } from "@/lib/blog-social";
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
 export const Route = createFileRoute("/blog/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): { categorie?: string } =>
     typeof search.categorie === "string" ? { categorie: search.categorie } : {},
   component: Page,
@@ -27,8 +29,9 @@ export const Route = createFileRoute("/blog/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: absUrl("/blog") },
     ],
-    links: [{ rel: "canonical", href: "/blog" }],
+    links: [{ rel: "canonical", href: absUrl("/blog") }],
   }),
 });
 

@@ -1,4 +1,5 @@
 import "@fontsource/fraunces/400.css";
+import { SITE_URL } from "@/lib/site";
 import "@fontsource/fraunces/500.css";
 import "@fontsource/fraunces/400-italic.css";
 import "@fontsource/inter/400.css";
@@ -85,6 +86,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -114,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Restaurant Marketing Kit România",
-          url: "/",
+          url: SITE_URL,
           description: "Sistem complet de marketing pentru restaurante și HoReCa.",
         }),
       },

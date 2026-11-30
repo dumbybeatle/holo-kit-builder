@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absUrl } from "@/lib/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { MarqueeGallery } from "@/components/sections/Marquee";
 import { TestimonialsAudio } from "@/components/sections/TestimonialsAudio";
@@ -6,6 +7,7 @@ import { FadeUp } from "@/components/motion/FadeUp";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export const Route = createFileRoute("/demo")({
+  staticData: { sitemap: true },
   component: Page,
   head: () => ({
     meta: [
@@ -13,9 +15,9 @@ export const Route = createFileRoute("/demo")({
       { name: "description", content: "Galerie de mostre din pachet și recenzii audio de la proprietari de restaurante din România." },
       { property: "og:title", content: "Mostre & Demo" },
       { property: "og:description", content: "Vezi și ascultă înainte să cumperi." },
-      { property: "og:url", content: "/demo" },
+      { property: "og:url", content: absUrl("/demo") },
     ],
-    links: [{ rel: "canonical", href: "/demo" }],
+    links: [{ rel: "canonical", href: absUrl("/demo") }],
   }),
 });
 
