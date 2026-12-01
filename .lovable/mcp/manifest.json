@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://nzjamvndwmnjxkjxpcpo.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "restaurant-kit",
+      "version": "0.1.0",
+      "title": "Restaurant Kit"
+    },
+    "tools": [
+      {
+        "name": "list_blog_posts",
+        "title": "Articole HoReCa",
+        "description": "Listează articolele publice de marketing HoReCa, opțional după categorie sau căutare.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Text căutat în titlu și rezumat."
+            },
+            "category": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Categoria exactă; omite pentru toate categoriile."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "read_blog_post",
+        "title": "Citește un articol",
+        "description": "Citește textul integral al unui articol public folosind slug-ul din lista de articole.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "description": "Slug-ul exact al articolului."
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_marketing_plans",
+        "title": "Pachete și prețuri",
+        "description": "Compară pachetele Starter, Pro și Studio cu prețurile și conținutul afișate pe site, fără a iniția plăți.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
