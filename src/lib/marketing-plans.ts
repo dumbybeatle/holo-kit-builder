@@ -1,0 +1,6 @@
+/** Shared by the visible pricing section and read-only assistant tools. */
+export const MARKETING_PLANS = [
+  { name: "Starter", plan: "basic" as const, price: "399", tagline: "Pentru un singur local", features: ["50 meniuri editabile în Canva", "60 postări social media", "10 flyere print-ready", "Livrare instant după plată"], cta: "Vreau Starter", color: "var(--pop-sun)", featured: false },
+  { name: "Pro", plan: "pro" as const, price: "899", tagline: "Un an complet — cel mai ales", features: ["Toate cele din Starter", "365 postări planificate anual", "Calendar marketing 12 luni", "40+ flyere & afișe sezoniere", "Template-uri reels + prompturi AI"], cta: "Vreau Pro", color: "var(--pop-red)", featured: true },
+  { name: "Studio", plan: "premium" as const, price: "1999", tagline: "Pentru grupuri de restaurante", features: ["Toate cele din Pro", "Licență pentru 5 locații", "Sesiune 1-la-1 de onboarding", "Update-uri gratuite 12 luni"], cta: "Vreau Studio", color: "var(--pop-mint)", featured: false },
+];

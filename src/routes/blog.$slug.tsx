@@ -5,6 +5,8 @@ import { Prose } from "@/components/blog/Prose";
 import { LikeButton, ShareButton, CommentSection } from "@/components/blog/Interactions";
 import { coverFor } from "@/lib/blog-covers";
 import { getPost, relatedPosts, type BlogPost } from "@/lib/blog";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
@@ -76,6 +78,13 @@ function NotFound() {
 
 function Page() {
   const { post, related } = Route.useLoaderData() as { post: BlogPost; related: BlogPost[] };
+  useWebMCP({
+    name: "read_current_article_summary",
+    description: "Citește titlul, rezumatul și secțiunile articolului deschis în acest moment.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool("read_current_article_summary", () => `${post.slug}: ${post.title}\n${post.excerpt}\n${post.body.split("\n").filter(line => line.startsWith("## ")).join("\n")}`),
+  });
 
   return (
     <PageShell>

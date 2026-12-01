@@ -1,59 +1,19 @@
 import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import { getCheckoutUrl, type Plan } from "@/lib/shopify";
-
-
-const PLANS = [
-  {
-    name: "Starter",
-    plan: "basic" as Plan,
-    price: "399",
-    tagline: "Pentru un singur local",
-    features: [
-      "50 meniuri editabile în Canva",
-      "60 postări social media",
-      "10 flyere print-ready",
-      "Livrare instant după plată",
-    ],
-    cta: "Vreau Starter",
-    color: "var(--pop-sun)",
-    featured: false,
-  },
-  {
-    name: "Pro",
-    plan: "pro" as Plan,
-    price: "899",
-    tagline: "Un an complet — cel mai ales",
-    features: [
-      "Toate cele din Starter",
-      "365 postări planificate anual",
-      "Calendar marketing 12 luni",
-      "40+ flyere & afișe sezoniere",
-      "Template-uri reels + prompturi AI",
-    ],
-    cta: "Vreau Pro",
-    color: "var(--pop-red)",
-    featured: true,
-  },
-  {
-    name: "Studio",
-    plan: "premium" as Plan,
-    price: "1999",
-    tagline: "Pentru grupuri de restaurante",
-    features: [
-      "Toate cele din Pro",
-      "Licență pentru 5 locații",
-      "Sesiune 1-la-1 de onboarding",
-      "Update-uri gratuite 12 luni",
-    ],
-    cta: "Vreau Studio",
-    color: "var(--pop-mint)",
-    featured: false,
-  },
-];
+import { getCheckoutUrl } from "@/lib/shopify";
+import { MARKETING_PLANS as PLANS } from "@/lib/marketing-plans";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export function Pricing({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" } = {}) {
+  useWebMCP({
+    name: "read_visible_plans",
+    description: "Citește prețurile și conținutul pachetelor afișate, fără să înceapă o plată.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool("read_visible_plans", () => PLANS.map(p => `${p.name}: ${p.price} lei. ${p.features.join("; ")}`).join("\n")),
+  });
   return (
     <section
       id="preturi"
@@ -71,7 +31,9 @@ export function Pricing({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2"
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {PLANS.map((p, i) => (
+          {PLANS.map((p, i) => {
+            const checkoutUrl = getCheckoutUrl(p.plan);
+            return (
             <motion.div
               key={p.name}
               initial={{ opacity: 0, y: 30 }}
@@ -111,9 +73,9 @@ export function Pricing({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2"
                 ))}
               </ul>
 
-              {getCheckoutUrl(p.plan) ? (
+              {checkoutUrl ? (
                 <a
-                  href={getCheckoutUrl(p.plan)!}
+                  href={checkoutUrl}
                   className="hard-card-sm mt-8 inline-flex items-center justify-center px-5 py-3 text-[14px] font-bold uppercase tracking-wide text-[color:var(--ink0)] transition-transform hover:-translate-y-0.5"
                   style={{ background: p.color }}
                 >
@@ -129,7 +91,7 @@ export function Pricing({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2"
                 </Link>
               )}
             </motion.div>
-          ))}
+          ); })}
         </div>
       </div>
     </section>

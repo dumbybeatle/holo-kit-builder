@@ -6,6 +6,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog";
 import { coverFor } from "@/lib/blog-covers";
 import { fetchCommentCounts, fetchLikeCounts } from "@/lib/blog-social";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 const POP = ["var(--pop-sun)", "var(--pop-mint)", "var(--pop-pink)", "var(--pop-lime)"];
 
@@ -42,6 +44,14 @@ function Page() {
   const sorted = [...BLOG_POSTS].sort((a, b) => (a.iso < b.iso ? 1 : -1));
   const [featured, ...others] = sorted;
   const list = categorie ? sorted.filter((p) => p.category === categorie) : others;
+  const visible = !categorie && featured ? [featured, ...list] : list;
+  useWebMCP({
+    name: "read_visible_blog_posts",
+    description: "Listează numai articolele afișate în categoria curentă a blogului.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool("read_visible_blog_posts", () => visible.length ? visible.map(p => `${p.slug}: ${p.title} (${p.category}, ${p.readTime} min)`).join("\n") : "Niciun articol afișat."),
+  });
 
   const setCat = (c?: string) =>
     navigate({ search: () => ({ categorie: c }), resetScroll: false });

@@ -19,13 +19,19 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as DespreRouteImport } from './routes/despre'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PreturiRouteImport } from './routes/preturi'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReturRouteImport } from './routes/retur'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermeniRouteImport } from './routes/termeni'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicLeadRouteImport } from './routes/api/public/lead'
 
 const IndexRoute = IndexRouteImport.update({
@@ -78,9 +84,24 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreturiRoute = PreturiRouteImport.update({
   id: '/preturi',
   path: '/preturi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReturRoute = ReturRouteImport.update({
@@ -98,9 +119,20 @@ const TermeniRoute = TermeniRouteImport.update({
   path: '/termeni',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiTtsRoute = ApiTtsRouteImport.update({
   id: '/api/tts',
   path: '/api/tts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -112,6 +144,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => BlogRoute,
+} as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicLeadRoute = ApiPublicLeadRouteImport.update({
   id: '/api/public/lead',
@@ -130,13 +167,19 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/despre': typeof DespreRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/preturi': typeof PreturiRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/retur': typeof ReturRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termeni': typeof TermeniRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/tts': typeof ApiTtsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesByTo {
@@ -149,13 +192,19 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/despre': typeof DespreRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/preturi': typeof PreturiRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/retur': typeof ReturRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termeni': typeof TermeniRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/tts': typeof ApiTtsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRoutesById {
@@ -170,13 +219,19 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/despre': typeof DespreRoute
   '/faq': typeof FaqRoute
+  '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/preturi': typeof PreturiRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/retur': typeof ReturRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/termeni': typeof TermeniRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/tts': typeof ApiTtsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/lead': typeof ApiPublicLeadRoute
 }
 export interface FileRouteTypes {
@@ -192,13 +247,19 @@ export interface FileRouteTypes {
     | '/demo'
     | '/despre'
     | '/faq'
+    | '/login'
+    | '/mcp'
     | '/preturi'
+    | '/reset-password'
     | '/retur'
     | '/sitemap.xml'
     | '/termeni'
+    | '/.well-known/oauth-protected-resource'
     | '/api/tts'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/blog/'
+    | '/.lovable/oauth/consent'
     | '/api/public/lead'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -211,13 +272,19 @@ export interface FileRouteTypes {
     | '/demo'
     | '/despre'
     | '/faq'
+    | '/login'
+    | '/mcp'
     | '/preturi'
+    | '/reset-password'
     | '/retur'
     | '/sitemap.xml'
     | '/termeni'
+    | '/.well-known/oauth-protected-resource'
     | '/api/tts'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/blog'
+    | '/.lovable/oauth/consent'
     | '/api/public/lead'
   id:
     | '__root__'
@@ -231,13 +298,19 @@ export interface FileRouteTypes {
     | '/demo'
     | '/despre'
     | '/faq'
+    | '/login'
+    | '/mcp'
     | '/preturi'
+    | '/reset-password'
     | '/retur'
     | '/sitemap.xml'
     | '/termeni'
+    | '/.well-known/oauth-protected-resource'
     | '/api/tts'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/blog/'
+    | '/.lovable/oauth/consent'
     | '/api/public/lead'
   fileRoutesById: FileRoutesById
 }
@@ -252,11 +325,17 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   DespreRoute: typeof DespreRoute
   FaqRoute: typeof FaqRoute
+  LoginRoute: typeof LoginRoute
+  McpRoute: typeof McpRoute
   PreturiRoute: typeof PreturiRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ReturRoute: typeof ReturRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermeniRoute: typeof TermeniRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiTtsRoute: typeof ApiTtsRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicLeadRoute: typeof ApiPublicLeadRoute
 }
 
@@ -332,11 +411,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/preturi': {
       id: '/preturi'
       path: '/preturi'
       fullPath: '/preturi'
       preLoaderRoute: typeof PreturiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/retur': {
@@ -360,11 +460,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermeniRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/tts': {
       id: '/api/tts'
       path: '/api/tts'
       fullPath: '/api/tts'
       preLoaderRoute: typeof ApiTtsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -380,6 +494,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/lead': {
       id: '/api/public/lead'
@@ -414,11 +535,18 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   DespreRoute: DespreRoute,
   FaqRoute: FaqRoute,
+  LoginRoute: LoginRoute,
+  McpRoute: McpRoute,
   PreturiRoute: PreturiRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ReturRoute: ReturRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermeniRoute: TermeniRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiTtsRoute: ApiTtsRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicLeadRoute: ApiPublicLeadRoute,
 }
 export const routeTree = rootRouteImport
