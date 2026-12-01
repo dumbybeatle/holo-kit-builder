@@ -1,244 +1,218 @@
-# Restaurant Kit
+Restaurant Kit
 
-vreau sa construim un magazin online ne folosim de shopify  , ne folosim si de @connector:elevenlabs:"ElevenLabs" si alti conectori pentru a creea cel mai atractiv site pentru a vinde  acest plan (Produsul: Restaurant Marketing Kit România
+AI-Powered Marketing Platform for Restaurants & Hospitality Businesses
 
-Poți vinde un singur pachet la 199–399 lei, iar clientul îl descarcă imediat după plată.
+Restaurant Kit is an international AI-powered marketing platform designed to help restaurants, cafés, pizzerias, bakeries, bars, food trucks, and other hospitality businesses create professional, personalized marketing content.
 
-Ce conține
+Our goal is to make restaurant marketing simpler, faster, and more accessible by combining artificial intelligence, business personalization, and an intuitive customer dashboard.
 
-1. Meniuri editabile
+🌍 Our Vision
 
+Restaurant Kit is being developed as an all-in-one marketing workspace for hospitality businesses around the world.
 
+Businesses will be able to create a brand profile, select the services they need, and receive personalized marketing materials generated with the help of AI.
 
-* 30–50 modele în Canva
+Instead of generic templates, Restaurant Kit aims to deliver content adapted to each business’s identity, audience, location, language, and marketing objectives.
 
-* Restaurant
+🚀 Planned Features
 
-* Fast-food
+1. Personalized Business Profiles
 
-* Pizzerie
+Each customer will be able to configure a business profile containing:
 
-* Burger
+* Business name and description
+* Business category and niche
+* Country, city, and location
+* Brand identity and visual preferences
+* Target audience
+* Brand voice and communication style
+* Preferred language for generated content
 
-* Cafenea
+2. AI-Powered Marketing Generation
 
-* Pub
+AI-assisted creation of personalized marketing materials, including:
 
-* Bar
+* Social media content
+* Promotional campaigns
+* Marketing copy and captions
+* Advertising concepts
+* Seasonal promotions
+* Visual marketing materials
+* Business-specific content ideas
 
-* Shaormerie
+3. International Localization
 
-2. Postări pentru social media
+Restaurant Kit is designed for an international audience.
 
+Planned localization capabilities include:
 
+* Multiple interface languages
+* Separate language selection for generated content
+* Country-specific currencies
+* Time zone awareness
+* Local holidays and seasonal events
+* Culturally relevant marketing content
 
-* 365 postări gata de editat
+4. Marketing Campaign Planning
 
-* Story-uri
+Help businesses organize their marketing activities through:
 
-* Reels covers
+* Marketing calendars
+* Seasonal campaigns
+* Promotional planning
+* Special event campaigns
+* Social media planning
+* Relevant local marketing opportunities
 
-* Promoții
+5. Customer Dashboard
 
-* Happy Hour
+A centralized workspace where customers will be able to:
 
-* Meniul zilei
+* Manage their business profiles
+* Access purchased services
+* Generate marketing content
+* View and download generated materials
+* Track available generation limits
+* Manage their account and orders
+* Access help and support resources
 
-* Reduceri
+6. Customer Support
 
-* Evenimente
+A support experience designed around each customer’s account, business profile, and purchased services.
 
-3. Flyere și afișe
+Planned capabilities include contextual AI assistance, help documentation, support requests, and human support escalation where applicable.
 
+🏪 Who Is It For?
 
+Restaurant Kit is designed for businesses in the hospitality industry, including:
 
-* Deschidere
+* Restaurants
+* Cafés and coffee shops
+* Pizzerias
+* Fast-food businesses
+* Bakeries and pastry shops
+* Bars and pubs
+* Food trucks
+* Takeaway businesses
+* Other hospitality brands
 
-* Angajăm
+🎯 Our Principles
 
-* Livrare gratuită
+* Personalization: Marketing content should reflect the identity of each business.
+* Automation: Reduce repetitive marketing work through AI-assisted workflows.
+* International reach: Support businesses across countries, languages, and markets.
+* Simplicity: Make professional marketing tools accessible through an easy-to-use dashboard.
+* Transparency: Clearly communicate package features, usage limits, and support entitlements.
+* Customer ownership: Allow customers to access and download their generated materials.
 
-* Ofertă pizza
+🧠 AI & Content Workflow
 
-* Cocktail Night
+Restaurant Kit is intended to use AI to generate content based on each customer’s business profile and selected requirements.
 
-* Live Music
+The platform is designed around the following workflow:
 
-* Karaoke
+1. Create an account.
+2. Configure a business and brand profile.
+3. Select a service package.
+4. Choose the type of content to generate.
+5. Configure language, campaign, and other requirements.
+6. Generate personalized marketing materials.
+7. Access and download the results from the customer dashboard.
 
-* Black Friday
+The exact generation features, package entitlements, and usage limits are still being defined.
 
-* Valentine’s Day
+🎨 External Editing Tools
 
-4. Meniu QR
+Restaurant Kit does not require a Canva account connection and will not depend on the Canva API.
 
+Customers will be able to download their generated materials. Where appropriate, tutorials may explain how to continue editing downloaded images in external tools such as Canva.
 
+Editability depends on the external tool and the features available to each customer.
 
-* Design pentru cod QR
+🛠️ Technology Stack
 
-* Instrucțiuni de implementare
+The project is built with Lovable and currently uses:
 
-* Variante pentru masă și vitrină
+* React
+* TypeScript
+* Vite
+* TanStack Start
+* TanStack Router
+* Supabase / Lovable Cloud client libraries
+* Tailwind CSS
+* Radix UI
 
-5. Calendar de marketing
+Planned Infrastructure
 
-Pentru fiecare lună:
+The intended infrastructure direction is to use:
 
+* Lovable Cloud for managed authentication, database, storage, and server-side functionality.
+* Lovable AI for AI-powered content generation where supported.
+* Payment integration for customer purchases and subscription or package management, according to the final business model.
 
+The presence of a library or dependency in the codebase does not necessarily mean that the corresponding production integration is already configured.
 
-* idei de promoții
+💻 Local Development
 
-* texte pentru Facebook
+This project was created with Lovable.
 
-* texte pentru Instagram
+Run Locally
 
-* idei de clipuri TikTok
+Requirements:
 
-* evenimente sezoniere
+* Node.js
+* npm
 
-6. Fotografii și mockup-uri
+Clone the repository:
 
+git clone https://github.com/dumbybeatle/holo-kit-builder.git
+cd holo-kit-builder
 
+Install dependencies:
 
-* imagini pentru meniuri
+npm install
 
-* fundaluri
+Start the development server:
 
-* elemente grafice
-
-* pictograme pentru preparate și băuturi
-
-Ai grijă ca imaginile și elementele grafice să fie licențiate pentru utilizare comercială sau create de tine.
-
-7. Texte gata scrise
-
-Exemple pentru:
-
-
-
-* lansare produs nou
-
-* reducere
-
-* mulțumire clienților
-
-* răspuns la recenzii
-
-* promovarea meniului zilei
-
-8. AI Prompt Pack
-
-Prompturi pentru:
-
-
-
-* generare postări
-
-* reclame Meta
-
-* reclame TikTok
-
-* email marketing
-
-* descrieri de produse
-
-* răspunsuri la recenzii
-
-9. Bonus
-
-
-
-* Checklist pentru deschiderea unui restaurant
-
-* Calculator de cost și adaos comercial în Excel
-
-* Planner pentru stocuri
-
-* Planner pentru personal
-
-Cum îl poți vinde
-
-Prețuri recomandate:
-
-
-
-* Basic – 199 lei
-
-* Pro – 349 lei
-
-* Premium – 499 lei (include actualizări și șabloane noi)
-
-Cum găsești clienți
-
-Publicul țintă:
-
-
-
-* restaurante
-
-* cafenele
-
-* pizzerii
-
-* fast-food-uri
-
-* cofetării
-
-* brutării
-
-* baruri
-
-* food truck-uri
-
-Canale bune de promovare:
-
-
-
-* TikTok (prezinți transformări înainte/după ale meniurilor)
-
-* Instagram Reels
-
-* Facebook Ads targetate pe proprietari de afaceri HoReCa
-
-* Grupuri de Facebook pentru antreprenori din HoReCa
-
-* LinkedIn pentru manageri și proprietari
-
-Cum îl faci să pară foarte valoros
-
-În loc să spui că vinzi „niște template-uri”, poziționează-l ca un sistem complet de marketing pentru HoReCa:
-
-
-
-* peste 1.000 de fișiere editabile;
-
-* materiale pentru un an întreg de promovare;
-
-* șabloane profesionale;
-
-* economisește zeci de ore de lucru și costul colaborării cu un designer pentru fiecare material.
-
-Acest tip de produs este ușor de actualizat și poate genera vânzări repetate dacă lansezi periodic ediții noi sau pachete dedicate unor sezoane și sărbători.), facem doar site ul nu integram produse sau creem produse
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://holo-kit-builder.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/967271db-025c-4e53-8a4e-e5042687c5ec).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
 npm run dev
-```
+
+Available Scripts
+
+npm run dev
+npm run build
+npm run build:dev
+npm run preview
+npm run lint
+npm run format
+
+Some features may require project-specific environment variables and Lovable Cloud configuration.
+
+Never commit private credentials, API keys, or secrets to the repository.
+
+🔗 Project Links
+
+* Live Application: https://holo-kit-builder.lovable.app
+* Lovable Editor: https://lovable.dev/projects/967271db-025c-4e53-8a4e-e5042687c5ec
+* GitHub Repository: https://github.com/dumbybeatle/holo-kit-builder
+
+📌 Project Status
+
+Restaurant Kit is currently under development.
+
+The project is evolving from an initial digital marketing-kit concept into a personalized, AI-assisted marketing platform for hospitality businesses.
+
+Current priorities include:
+
+* Defining the final product packages
+* Designing the customer experience
+* Establishing business profile requirements
+* Planning AI generation workflows
+* Defining generation limits and usage rules
+* Structuring customer dashboard functionality
+* Preparing the payment and support workflows
+
+Features described as planned in this README should not be considered released or available until implemented and verified.
+
+⸻
+
+Restaurant Kit — Smarter Marketing for Hospitality Businesses.
