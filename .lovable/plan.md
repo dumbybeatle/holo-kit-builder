@@ -1,160 +1,157 @@
-# Restaurant Kit → platformă globală de marketing AI: evaluare și plan pe faze
+# Restaurant Kit → platformă internațională de marketing AI: plan revizuit (v2)
 
-## 1. Ce există acum (verificat în această sesiune)
+## 1. Audit: ce am confirmat vs. ce presupunem
 
-Ce merge deja:
-- Stack: React 19, TanStack Start/Router, Vite, Tailwind 4 și Lovable Cloud (bază de date + autentificare).
-- Site public în română, orientat pe HoReCa: `/`, `/preturi`, `/ce-include`, `/despre`, `/demo`, `/faq`, `/contact`, plus paginile legale `/termeni`, `/confidentialitate`, `/cookies`, `/retur`, `/anpc`.
-- Blog: 12 articole statice în `src/lib/blog.ts`, cu like-uri și comentarii stocate în tabelele `blog_likes` și `blog_comments` și funcția `toggle_blog_like`.
-- Autentificare: `/login`, `/reset-password`, `/auth/callback` și pagina de consimțământ OAuth.
-- Server MCP (`src/routes/mcp.ts`, `src/lib/mcp/tools/*`): doar citire, pentru blog și planuri.
-- SEO: `sitemap.xml`, `robots.txt` și canonical-uri absolute construite din `src/lib/site.ts`.
+### Confirmat prin citirea codului și a migrărilor
+- **Stack:** React 19, TanStack Start/Router, Vite, Tailwind 4, Lovable Cloud (bază de date + autentificare).
+- **Pagini publice (RO, HoReCa):** `/`, `/preturi`, `/ce-include`, `/despre`, `/demo`, `/faq`, `/contact`, `/termeni`, `/confidentialitate`, `/cookies`, `/retur`, `/anpc`, `/blog`, `/blog/$slug`.
+- **Autentificare:** `/login`, `/reset-password`, `/auth/callback`, pagina de consimțământ OAuth. Nu există panou de client.
+- **MCP:** `src/routes/mcp.ts` și 3 instrumente, toate doar de citire (blog și planuri publice).
+- **Baza de date:** doar `blog_likes`, `blog_comments` și funcția `toggle_blog_like`. Nu există tabele pentru organizații, branduri, comenzi, credite, joburi AI sau fișiere. Nu există spațiu de stocare pentru fișiere.
+- **Plăți:** nu există niciun cod de plată în proiect.
+  - `src/lib/shopify.ts` are doar URL-uri placeholder.
+  - Datele firmei din `COMPANY` sunt încă „[COMPLETEAZĂ]”.
+  - `src/lib/marketing-plans.ts` are prețurile vechi, neaprobate.
+- **`/api/tts`** depinde de un serviciu extern neconfigurat și răspunde 503.
+- **`/api/public/lead`** este public, fără limită de cereri. Trimite email doar prin Resend, care nu e configurat, și nu salvează nimic.
 
-Parțial sau placeholder:
-- `src/lib/marketing-plans.ts` conține prețurile vechi 399/899/1999. Nu sunt aprobate.
-- `src/lib/shopify.ts` are URL-uri false. Datele firmei (`COMPANY`) sunt încă „[COMPLETEAZĂ]”.
-- Paddle: în Lovable Cloud există secretele Paddle, dar în cod nu există nicio integrare (zero referințe). Nu se poate încasa nimic.
-- `/api/tts` depinde de un secret ElevenLabs care nu este setat, deci răspunde 503.
-- `/api/public/lead` depinde de un secret Resend care nu este setat. Este public, fără rate-limit și fără salvare în baza de date.
+### Presupuneri, neverificate sau nedecise
+- Furnizorul de plăți și politica de rambursare: decizii viitoare. Le luăm după o comparație separată a opțiunilor și după verificarea condițiilor actuale ale fiecărui furnizor.
+- Starea site-ului publicat poate diferi de preview. Nu am verificat-o.
 
-Lipsește complet:
-- Profiluri de business, organizații/membri, roluri și admin.
-- Comenzi, drepturi de folosire (entitlements), credite, joburi AI și bibliotecă de fișiere.
-- Spații de stocare pentru fișiere (storage) și traducere multilingvă (i18n).
-- Panoul clientului și panoul de admin.
+## 2. Blogul și schema nouă
+- Tabelele de blog nu au legături cu alte tabele. Schema nouă (organizații, branduri etc.) nu le atinge, deci blogul rămâne funcțional.
+- Riscuri existente, pe care **nu** le schimbăm acum:
+  - comentariile se publică instant, fără moderare și fără limită de cereri;
+  - like-urile se pot umfla generând `visitor_id` noi;
+  - oricine poate citi comentariile.
+- Remediere propusă ca micro-etapă separată (M-blog, mai jos).
 
-Limite de securitate actuale:
-- Tabelele de blog sunt publice la citire și scriere (INSERT) de oricine.
-- Nu există roluri.
-- Rutele API nu au rate-limit.
-
-## 2. Riscuri principale
-
-- **Izolare între clienți:** fiecare tabel are nevoie de `organization_id` și de reguli de acces (RLS) bazate pe apartenența la organizație. Altfel un client poate vedea datele altuia.
-- **Admin:** roluri ținute în `user_roles` și verificate prin `has_role`, niciodată pe client. Acțiunile de admin rulează doar pe server, cu jurnal de audit.
-- **Plăți:**
-  - webhook semnat și idempotent, cu cheie unică pe id-ul evenimentului;
-  - drepturile se acordă doar din webhook, nu din pagina de „succes”;
-  - o rambursare retrage creditele rămase;
-  - modul test și modul live rămân separate.
-- **Politica de rambursare:** Paddle cere o fereastră de 14–90 de zile. Textul legal actual spune „fără retur”. Este un conflict care trebuie decis.
-- **Cost AI și abuz:**
-  - creditele se rezervă înainte de generare și se decontează după;
-  - limite pe minut și pe zi;
-  - mărime maximă pentru prompt;
-  - moderare;
-  - un plafon global zilnic de cost.
-- **Imagini:** bucket privat, link-uri semnate cu expirare, perioadă de păstrare pe pachet, cote de spațiu și ștergere în cascadă.
-- **Internaționalizare:** limba interfeței este separată de limba conținutului generat. Monedă, fus orar, formate locale, URL-uri cu prefix de limbă și hreflang pentru SEO.
-- **GDPR:**
-  - export și ștergere de cont;
-  - minimizarea datelor trimise la AI;
-  - un singur procesator AI (Lovable AI Gateway);
-  - păstrare limitată pentru prompturi;
-  - paginile legale rescrise pentru noul produs.
-
-## 3. Arhitectura țintă
+## 3. Arhitectura țintă (Lovable Cloud, fără servicii externe în fazele timpurii)
 
 ```text
-Browser (UI, i18n) ──> funcții server (TanStack createServerFn, cu autentificare)
-                         │
-                         ├─> DB Lovable Cloud (RLS pe organizație)
-                         ├─> Storage privat (fișiere generate)
-                         └─> Lovable AI Gateway (text + imagine)
-Furnizor de plăți ──webhook semnat──> /api/public/payments/webhook ──> comenzi + drepturi
+Browser (UI, limba interfeței)
+   │  apeluri autentificate
+   ▼
+Funcții server (createServerFn)  ── validare, autorizare, limite, audit
+   ├─> DB Lovable Cloud (RLS pe organizație ca a doua barieră)
+   ├─> Storage privat Lovable Cloud (fișiere generate, link-uri semnate)
+   └─> Lovable AI Gateway (text + imagine; singurul procesator AI)
+
+Mai târziu: furnizor de plăți (de ales) ──webhook semnat──> comenzi → drepturi
 ```
 
-- Interfața nu apelează niciodată direct AI-ul și nu scrie singură comenzi sau credite.
-- Toată logica de business stă în funcții server. Baza de date validează din nou prin RLS și constrângeri.
-- Creditele sunt un registru append-only (`credit_ledger`), iar soldul se calculează din el.
+- Interfața nu scrie niciodată direct credite, comenzi sau roluri.
+- Drepturile (entitlements) pot fi acordate inițial manual sau din testare internă, independent de plăți. Plata devine o simplă sursă de drepturi.
+- Creditele se țin într-un registru append-only (`credit_ledger`), iar soldul se calculează din el.
+- Costurile pe tip de generare stau într-un tabel configurabil, nu în cod.
+- Limba interfeței este separată de limba conținutului generat. Profilul de brand păstrează țara, orașul, limba de conținut, fusul orar, moneda și formatele locale.
 
-## 4. Propunere de pachete (DE APROBAT de proprietar)
+## 4. Pachete: ipoteză comercială, nimic aprobat
 
-Toate prețurile și limitele de mai jos sunt recomandări.
+Fiecare dimensiune se configurează separat în admin:
 
-Plată unică, credite valabile 12 luni. Costuri orientative: 1 credit = 1 text, 1 imagine = 4 credite.
+| Dimensiune | Launch | Growth | Agency |
+|---|---|---|---|
+| Preț orientativ (de validat) | mic | mediu | mare |
+| Credite incluse | ex. 300 | ex. 1.000 | ex. 3.500 |
+| Branduri | 1 | 3 | 10–15 |
+| Utilizatori | 1 | 3 | 10 |
+| Păstrare fișiere | ex. 6 luni | ex. 12 luni | ex. 24 luni |
+| Licență | comercială, un business | comercială | pentru clienții proprii |
+| Suport | email | prioritar | prioritar + onboarding |
 
-| Pachet | Preț indicativ | Credite | Branduri | Utilizatori | Păstrare fișiere | Suport | Licență |
-|---|---|---|---|---|---|---|---|
-| Launch | 49 USD/EUR | 300 | 1 | 1 | 6 luni | email | comercială, un singur business |
-| Growth | 129 | 1.000 | 3 | 3 | 12 luni | email prioritar | comercială |
-| Agency | 349 | 3.500 | 15 | 10 | 24 luni | prioritar + onboarding | comercială, pentru clienți proprii |
-| Top-up | 19 / 500 credite | — | — | — | — | — | — |
+Plus pachete suplimentare de credite (top-up). Nimic nelimitat. Fără promisiuni de editabilitate în Canva.
 
-Logica de preț:
-- marjă de cel puțin 70% peste costul AI;
-- prețuri regionale (de exemplu RON/EUR/USD) definite fix pe fiecare preț;
-- fără „nelimitat”;
-- fără promisiuni că fișierele se pot edita în Canva. Livrăm PNG/JPG/PDF și text.
+### Elemente deschise, toate configurabile
+- valabilitatea creditelor;
+- costul în credite pe text și pe imagine (diferit după model sau rezoluție);
+- monedele;
+- prețurile pe regiuni.
 
-## 5. Planul pe faze (fiecare fază poate fi verificată și anulată separat)
+Nu presupunem nicio listă fixă de monede.
 
-**F0 – Fundație de date și roluri**
-- Tabele: `organizations`, `organization_members`, `user_roles` + `has_role`, `audit_log`, toate cu RLS.
-- Criteriu de acceptare: un utilizator nu poate citi organizația altuia (test SQL/RLS).
+### Cum validăm marja înainte de a fixa prețurile
+1. Înregistrăm pe fiecare job: modelul, tokenii sau imaginile, durata și costul estimat.
+2. Rulăm un set fix de generări reprezentative (de exemplu 50 de texte și 50 de imagini pe 5 categorii de business) și calculăm costul mediu și costul de vârf (p95).
+3. Calculăm costul unui credit, apoi prețul pachetului pentru o marjă țintă (de exemplu cel puțin 70%), cu plafon pentru generările repetate.
+4. Revizuim după primele utilizări reale și ajustăm doar tabelul de costuri, fără modificări de cod.
+
+## 5. Roadmap pe micro-etape
+
+Fiecare micro-etapă e un pas mic, cu propriul test și propriul rollback. Nimic nu se publică fără aprobare separată.
+
+**M0 – Documentar (fără impact)**
+- Scope: `docs/architecture.md` cu modelul de autorizare (proprietar / membru / rol de platformă), matricea RLS, lista de teste, glosarul de drepturi și credite.
+- Acceptare: proprietarul aprobă documentul.
+- Rollback: ștergerea fișierului.
+
+**M1 – Tenancy minim**
+- Scope: `organizations` (cu `owner_id`) și `organization_members` (rol în organizație: owner/editor/viewer), plus funcția `is_org_member`.
+- Proprietarul organizației se adaugă automat ca membru.
+- Fără admin de platformă.
+- Teste: un utilizator nu vede organizația altuia; un non-membru nu se poate adăuga singur; un anonim nu vede nimic.
 - Rollback: o migrare inversă care șterge doar tabelele noi.
+- Fără UI public.
 
-**F1 – Panoul clientului și profilul de business**
-- Rute `/app`, `/app/brands`, `/app/brands/$id`.
-- Tabele `businesses` (categorie, țară, oraș, limbă, fus orar, monedă, ton, public țintă, obiective) și `business_categories` (taxonomie extensibilă, traduceri).
-- Onboarding pe categorie.
-- Teste: validare, RLS, limita de branduri.
+**M2 – UI „Organizația mea”**
+- Scope: rută protejată `/app` (creare și afișare organizație).
+- Acceptare: utilizatorul logat își creează organizația; site-ul public rămâne neschimbat.
 
-**F2 – i18n**
-- Limba interfeței (EN + RO la început), rute cu prefix de limbă, hreflang.
-- Blogul rămâne în RO până la traducere.
-- Aprobare necesară: lista limbilor.
+**M3 – Profil de brand**
+- Scope: `business_categories` (taxonomie extensibilă cu traduceri) și `businesses` (legate de organizație). Formular de onboarding.
+- Teste: RLS, validare, izolare între organizații.
 
-**F3 – Catalog și drepturi (fără plăți)**
-- `products`, `product_prices`, `entitlements`, `credit_ledger`.
-- Admin-ul poate acorda manual pachete.
-- Teste: soldul, expirarea, imposibilitatea soldului negativ.
+**M4 – Roluri de platformă**
+- Scope: `user_roles` și `has_role`, doar după aprobarea M0.
+- **Nimeni nu primește admin implicit.** Primul admin se acordă explicit, pentru un cont nominalizat de proprietar.
+- Teste: un non-admin nu poate citi alte organizații prin nicio cale.
 
-**F4 – AI Studio text**
-- `generation_jobs`, funcție server care rezervă credite → apelează gateway-ul → decontează, cu rate-limit.
-- Teste: crediteinsuficiente, rambursare automată la eșec.
+**M5 – Catalog și drepturi fără plăți**
+- Scope: `products`, `prices` (monede configurabile), `entitlements`, `credit_ledger`, `generation_costs`. Acordare manuală din admin, cu audit.
+- Teste: sold, expirare, imposibilitate sold negativ.
 
-**F5 – AI Studio imagine + bibliotecă de fișiere**
-- Bucket privat, `assets`, descărcare prin link semnat, job de ștergere la expirarea păstrării.
+**M6 – AI text**
+- Scope: `generation_jobs`. Rezervare credite → generare → decontare; restituire automată la eșec; limite pe minut și pe zi; plafon zilnic global; logare de cost.
 
-**F6 – Plăți**
-- Integrarea furnizorului ales (Paddle este deja activat în test), webhook idempotent, `orders`, rambursări.
-- Aprobare necesară: politica de rambursare, numele legal al firmei, prețurile.
+**M7 – AI imagine + bibliotecă**
+- Scope: bucket privat, tabel `assets`, descărcare prin link semnat, ștergere la expirarea perioadei de păstrare.
 
-**F7 – Panoul de admin**
-- Clienți, branduri, pachete, comenzi, drepturi și consum, joburi AI, fișiere, suport (`support_tickets`), statistici, setări.
+**M8 – i18n**
+- Scope: interfața în limbile aprobate, rute cu prefix de limbă, hreflang. Blogul rămâne în RO până la traducere.
 
-**F8 – Repoziționare site public + pagini legale**
-- Copy global, SEO, pagini legale noi.
-- Eliminare Shopify, ElevenLabs și Resend dacă nu mai sunt folosite.
-- Aprobare: textele și publicarea.
+**M9 – Admin complet**
+- Scope: clienți, branduri, pachete, drepturi și consum, joburi AI, fișiere, suport, statistici, setări. Toate acțiunile sunt auditate.
 
-Nicio fază nu se publică fără o aprobare separată.
+**M10 – Plăți**
+- Precondiții: decizia de furnizor, politica de rambursare și datele legale ale firmei.
+- Scope: webhook idempotent, comenzi, rambursări care retrag creditele rămase.
 
-## 6. Primul pas recomandat
+**M11 – Repoziționare site public + pagini legale**
+- Scope: copy pentru toate industriile, SEO, pagini legale noi. Eliminarea codului Shopify/TTS/lead dacă nu mai e folosit.
 
-F0, limitat la:
-- migrarea pentru `organizations`, `organization_members`, `user_roles`, `has_role` și `audit_log`, cu RLS;
-- teste RLS;
-- fără nicio schimbare vizibilă pentru vizitatori.
+**M-blog (separat, oricând)**
+- Scope: moderare sau limită de cereri pentru comentarii și like-uri, fără schimbarea comportamentului vizibil.
 
-Este reversibil cu o singură migrare inversă.
+## 6. Primul increment recomandat
 
-## 7. Decizii care blochează
+**M0 – documentul de arhitectură și autorizare.**
+- Zero cod, zero migrări, zero impact asupra site-ului live.
 
-1. Politica de rambursare: accepți o fereastră de cel puțin 14 zile (cerință Paddle) sau alegem alt furnizor? Blochează F6.
-2. Numele legal al vânzătorului. Blochează F6 și F8.
-3. Limbile de start pentru interfață. Recomandare: EN + RO. Blochează F2.
+Verificări de siguranță:
+- doar un fișier nou în `docs/`;
+- nicio schimbare în `src/`, `supabase/`, setări sau secrete;
+- nicio publicare.
 
-Presupuneri:
-- moneda de bază este EUR/USD, cu RON ca preț regional;
-- blogul rămâne neschimbat;
-- MCP rămâne doar pentru citirea conținutului public.
+Dacă preferi direct un increment tehnic, alternativa este **M1**. M1 adaugă doar tabele noi, fără UI, nu atinge blogul și se anulează printr-o singură migrare inversă.
+
+## 7. Întrebări blocante (maximum 3)
+1. Începem cu M0 (documentar) sau direct cu M1 (tabelele de organizații)?
+2. Roluri în organizație: este suficient setul owner / editor / viewer pentru început?
+3. Ce limbi de interfață vrei la lansare? Recomandare: EN + RO. Blochează doar M8.
 
 ## Detalii tehnice
-- Fișiere noi estimate: `src/routes/app/*`, `src/routes/admin/*`, `src/lib/server/*` (funcții server), `src/lib/i18n/*` și migrări în `supabase/migrations/`.
-- Reguli de urmat:
-  - GRANT explicit pe fiecare tabel nou;
-  - nicio cheie străină spre `auth.users`, cu excepția `user_roles`;
-  - roluri doar prin `has_role`;
-  - definițiile planurilor într-o singură sursă, citită și de UI, și de MCP.
+- Fiecare tabel nou primește GRANT explicit, RLS activ și politici bazate pe `is_org_member()` (security definer, pentru a evita recursivitatea).
+- Nicio cheie străină spre `auth.users`, cu excepția `user_roles`.
+- Rolurile de platformă se verifică doar prin `has_role`, pe server.
+- Definițiile pachetelor au o singură sursă, citită și de UI, și de MCP. MCP rămâne doar pentru conținut public.
