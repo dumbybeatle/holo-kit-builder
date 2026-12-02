@@ -1,189 +1,160 @@
+# Restaurant Kit → platformă globală de marketing AI: evaluare și plan pe faze
 
-# Plan: Site vânzare "Restaurant Marketing Kit România" (v2)
+## 1. Ce există acum (verificat în această sesiune)
 
-Doar site-ul (vitrina). Shopify se ocupă de plată + livrare fișier.
+Ce merge deja:
+- Stack: React 19, TanStack Start/Router, Vite, Tailwind 4 și Lovable Cloud (bază de date + autentificare).
+- Site public în română, orientat pe HoReCa: `/`, `/preturi`, `/ce-include`, `/despre`, `/demo`, `/faq`, `/contact`, plus paginile legale `/termeni`, `/confidentialitate`, `/cookies`, `/retur`, `/anpc`.
+- Blog: 12 articole statice în `src/lib/blog.ts`, cu like-uri și comentarii stocate în tabelele `blog_likes` și `blog_comments` și funcția `toggle_blog_like`.
+- Autentificare: `/login`, `/reset-password`, `/auth/callback` și pagina de consimțământ OAuth.
+- Server MCP (`src/routes/mcp.ts`, `src/lib/mcp/tools/*`): doar citire, pentru blog și planuri.
+- SEO: `sitemap.xml`, `robots.txt` și canonical-uri absolute construite din `src/lib/site.ts`.
 
-## 1. Direcție vizuală — Premium HoReCa (dark + gold, editorial)
+Parțial sau placeholder:
+- `src/lib/marketing-plans.ts` conține prețurile vechi 399/899/1999. Nu sunt aprobate.
+- `src/lib/shopify.ts` are URL-uri false. Datele firmei (`COMPANY`) sunt încă „[COMPLETEAZĂ]”.
+- Paddle: în Lovable Cloud există secretele Paddle, dar în cod nu există nicio integrare (zero referințe). Nu se poate încasa nimic.
+- `/api/tts` depinde de un secret ElevenLabs care nu este setat, deci răspunde 503.
+- `/api/public/lead` depinde de un secret Resend care nu este setat. Este public, fără rate-limit și fără salvare în baza de date.
 
-- Fundal: negru profund `#0B0B0C` cu straturi carbon `#141416`; grain SVG subtil peste hero.
-- Accent auriu: `#D4AF6A` (primar) + `#F0D9A8` (hover/glow) + degrade `linear-gradient(135deg,#D4AF6A,#F0D9A8,#B8894A)`.
-- Text: alb cald `#F5F1E8`, muted `#8A857A`.
-- Tipografie: **Fraunces** (display serif, italic pentru accente) + **Inter** (body) + **Space Grotesk** (numere/cifre).
-- Hairlines aurii 1px ca separatoare, glow radial în spatele CTA, chenar auriu pe cardul Premium.
+Lipsește complet:
+- Profiluri de business, organizații/membri, roluri și admin.
+- Comenzi, drepturi de folosire (entitlements), credite, joburi AI și bibliotecă de fișiere.
+- Spații de stocare pentru fișiere (storage) și traducere multilingvă (i18n).
+- Panoul clientului și panoul de admin.
 
-## 2. Animații luxoase (Motion for React + CSS)
+Limite de securitate actuale:
+- Tabelele de blog sunt publice la citire și scriere (INSERT) de oricine.
+- Nu există roluri.
+- Rutele API nu au rate-limit.
 
-Bibliotecă: **motion** (framer-motion successor) + **@studio-freight/lenis** pentru smooth scroll.
+## 2. Riscuri principale
 
-- **Preloader** 1s: logo auriu care se desenează (SVG stroke-dashoffset), apoi fade-out cu mask care se ridică ca o cortină.
-- **Hero**: 
-  - Titlu split pe cuvinte (custom, fără lib), stagger fade+blur (`filter: blur(12px)→0`, `y: 40→0`, delay per cuvânt 80ms).
-  - Cuvântul cheie ("marketing") cu underline auriu care se desenează stânga→dreapta după titlu.
-  - Sub-CTA glow pulsant subtil pe butonul principal.
-  - Parallax pe imaginea mockup (translateY pe scroll, 0.3x).
-  - Grain animat (opacitate 0.04, keyframe translate 8s infinite).
-- **Scroll reveal** peste tot: `whileInView` cu `y: 32→0`, `opacity: 0→1`, ease `[0.22,1,0.36,1]`, durată 800ms, stagger 100ms per copil.
-- **Cifre**: count-up când intră în viewport ("1.000+", "365", "50+") — 1.5s ease-out.
-- **Bento "Ce conține"**: la hover, card se ridică 6px + shadow gold soft + border auriu care se aprinde; iconița face micro-rotate 6°.
-- **Galerie mockup**: carusel infinit (marquee) cu hover pause; imagini scale-in la 1.03.
-- **Testimoniale audio**: waveform 24 bare care pulsează pe redare (CSS animation, height sinusoidal); butonul play morphs în pause (SVG path).
-- **Pricing**: card Premium cu shimmer auriu (gradient sweep 3s), toggle "lunar/anual" cu spring.
-- **Cursor**: dot auriu 8px + ring 32px care urmărește cu lag (spring, damping 30) — doar desktop.
-- **Tranziții între rute**: fade + slight-scale (0.98→1) 400ms.
-- **Buton hover**: fill sweep auriu de la stânga; text schimbă culoarea în negru odată cu umplerea.
-- **Smooth scroll** global via Lenis (dezactivat pe mobil).
+- **Izolare între clienți:** fiecare tabel are nevoie de `organization_id` și de reguli de acces (RLS) bazate pe apartenența la organizație. Altfel un client poate vedea datele altuia.
+- **Admin:** roluri ținute în `user_roles` și verificate prin `has_role`, niciodată pe client. Acțiunile de admin rulează doar pe server, cu jurnal de audit.
+- **Plăți:**
+  - webhook semnat și idempotent, cu cheie unică pe id-ul evenimentului;
+  - drepturile se acordă doar din webhook, nu din pagina de „succes”;
+  - o rambursare retrage creditele rămase;
+  - modul test și modul live rămân separate.
+- **Politica de rambursare:** Paddle cere o fereastră de 14–90 de zile. Textul legal actual spune „fără retur”. Este un conflict care trebuie decis.
+- **Cost AI și abuz:**
+  - creditele se rezervă înainte de generare și se decontează după;
+  - limite pe minut și pe zi;
+  - mărime maximă pentru prompt;
+  - moderare;
+  - un plafon global zilnic de cost.
+- **Imagini:** bucket privat, link-uri semnate cu expirare, perioadă de păstrare pe pachet, cote de spațiu și ștergere în cascadă.
+- **Internaționalizare:** limba interfeței este separată de limba conținutului generat. Monedă, fus orar, formate locale, URL-uri cu prefix de limbă și hreflang pentru SEO.
+- **GDPR:**
+  - export și ștergere de cont;
+  - minimizarea datelor trimise la AI;
+  - un singur procesator AI (Lovable AI Gateway);
+  - păstrare limitată pentru prompturi;
+  - paginile legale rescrise pentru noul produs.
 
-Toate animațiile respectă `prefers-reduced-motion`.
+## 3. Arhitectura țintă
 
-## 3. Inspirație de încredere (trust)
-
-- **Bara logo social proof** sub hero: 6-8 logo-uri restaurante (grayscale, hover color).
-- **Cifre proeminente**: "500+ restaurante", "1.000+ fișiere", "4.9★ / 187 recenzii" cu icoane aurii.
-- **Testimoniale audio** cu voce ElevenLabs — auzi clientul, nu doar citești.
-- **Recenzii scrise** cu foto (avatar mockup), nume, oraș, tip restaurant.
-- **Badge-uri**: "Plată securizată Shopify", "Livrare instant", "Garanție 14 zile — banii înapoi", "Facturare cu TVA".
-- **Secțiune "Cine suntem"** scurtă cu foto echipă / fondator.
-- **FAQ transparent** despre licență, actualizări, refund, suport.
-- **Live counter** discret: "23 de restaurante au cumpărat săptămâna asta" (data statică sau din Google Sheet).
-- **Contact vizibil**: telefon RO, email, formular, adresă legală în footer.
-- **CUI/înregistrare fiscală** în footer.
-- **SSL + Shopify badge** la checkout.
-
-## 4. Structură (landing lung + pagini separate + blog + legal)
-
-Rute TanStack:
-- `/` — landing lung
-- `/ce-include` — breakdown 9 secțiuni pachet
-- `/preturi` — Basic 199 / Pro 349 / Premium 499
-- `/demo` — galerie mockup-uri + testimoniale audio
-- `/faq`
-- `/contact`
-- `/despre` — cine suntem, misiune
-- `/blog`, `/blog/$slug`
-- **Legal (obligatoriu RO/EU):**
-  - `/termeni` — Termeni și condiții
-  - `/confidentialitate` — Politica de confidențialitate (GDPR)
-  - `/cookies` — Politica de cookies
-  - `/retur` — Politica de retur (14 zile, drept renunțare produs digital + excepții conform OUG 34/2014)
-  - `/anpc` — Info ANPC + link SOL/SAL
-- API:
-  - `/api/public/lead` — captură lead (Resend + Sheets)
-  - `/api/elevenlabs/testimonial` — stream mp3
-  - `/api/public/newsletter`
-
-### Landing (`/`)
-1. Preloader → Hero
-2. Bara social proof (logo-uri)
-3. Cifre cheie (count-up)
-4. Problemă → soluție (3 coloane vs stack)
-5. Bento "Ce conține" (9 carduri)
-6. Galerie mostre (marquee)
-7. Cum funcționează (3 pași: Alegi → Plătești → Descarci)
-8. Testimoniale audio (ElevenLabs, 4-6 voci)
-9. Recenzii scrise cu stele
-10. Comparație pachete
-11. Calculator ROI (slider)
-12. Trust bar (badge-uri garanție/securitate)
-13. FAQ
-14. CTA final + captură email (lead magnet)
-15. Footer complet cu link-uri legale, contact, CUI
-
-## 5. Cookies + GDPR (implementare)
-
-**Banner cookies** (custom, fără librărie externă):
-- Apare la primul vizit, jos, stil dark cu accent auriu.
-- 3 butoane: "Acceptă toate" / "Doar necesare" / "Personalizează".
-- Modal personalizare cu 4 categorii toggle:
-  - **Necesare** (mereu on) — sesiune, cookie de consent
-  - **Analytics** — Google Analytics 4
-  - **Marketing** — Meta Pixel / TikTok Pixel (opțional viitor)
-  - **Funcționale** — preferințe (temă etc.)
-- Consent stocat în `localStorage` (`cookie-consent-v1`, JSON cu timestamp).
-- GA4 și orice tracking se încarcă **doar după** accept (guard în `__root.tsx`).
-- Buton "Setări cookies" în footer redeschide modalul (obligatoriu GDPR — retragere consent la fel de ușor ca acordarea).
-- Pagina `/cookies` listează fiecare cookie: nume, scop, durată, furnizor.
-
-**GDPR — Politica de confidențialitate** include:
-- Operator date + date contact + DPO (dacă e cazul)
-- Ce date colectăm (nume, email, IP, cookies analytics)
-- Temeiul legal (consimțământ, contract, interes legitim)
-- Scop, destinatari (Shopify, Resend, Google, ElevenLabs — subîmputerniciți)
-- Transferuri în afara UE (Google/Shopify — cu clauze SCC)
-- Perioada păstrare
-- Drepturile persoanei vizate (acces, rectificare, ștergere, portabilitate, opoziție, retragere consent)
-- Cum îți exerciți drepturile (email dedicat + formular)
-- Dreptul de plângere la ANSPDCP
-- Data ultimei actualizări
-
-**Retur produs digital**: mențiune expresă că prin bifarea "sunt de acord cu începerea livrării imediate" clientul pierde dreptul de retragere (art. 16 lit. m Directiva 2011/83/UE / OUG 34/2014).
-
-**ANPC**: link SAL + platforma SOL Comisia Europeană + text obligatoriu.
-
-Notă: paginile legale vor fi generate cu placeholder-uri clar marcate `[COMPLETEAZĂ]` pentru date firmă (denumire, CUI, adresă, email, telefon) — le vei înlocui după.
-
-## 6. Integrări
-
-- **Shopify** — 3 URL-uri de checkout (Basic/Pro/Premium) în `src/config/shopify.ts`. Fără cart custom.
-- **ElevenLabs** — server fn `tts.functions.ts`, model `eleven_multilingual_v2` (RO), 4-6 voci diferite pentru testimoniale. Cache mp3 în memorie.
-- **Lovable AI Gateway** — chat widget flotant, `google/gemini-2.5-flash`, system prompt cu descrierea pachetului.
-- **Resend** — email confirmare lead + livrare mini-lead-magnet.
-- **Google Sheets** — append lead în spreadsheet.
-- **Google Analytics 4** — încărcat condiționat pe consent, ID din `VITE_GA_ID`.
-
-## 7. SEO
-
-- `head()` unic per rută în română, keywords HoReCa.
-- JSON-LD: `Product` (pe /preturi), `FAQPage` (pe /faq), `Article` (blog), `Organization` + `BreadcrumbList`.
-- Sitemap dinamic `/sitemap.xml`, `robots.txt`.
-- OG image dedicat pe fiecare rută leaf.
-
-## 8. Structura de fișiere
-
-```
-src/
-  routes/
-    __root.tsx, index.tsx, ce-include.tsx, preturi.tsx,
-    demo.tsx, faq.tsx, contact.tsx, despre.tsx,
-    blog.tsx, blog.$slug.tsx,
-    termeni.tsx, confidentialitate.tsx, cookies.tsx,
-    retur.tsx, anpc.tsx,
-    sitemap[.]xml.tsx,
-    api/public/{lead,newsletter}.ts,
-    api/elevenlabs/testimonial.ts
-  components/
-    layout/{nav,footer,preloader,cursor,smooth-scroll}
-    hero/, bento/, marquee-gallery/, pricing-table/,
-    testimonials-audio/, reviews/, roi-calculator/,
-    faq-accordion/, chat-widget/, trust-badges/,
-    cookie-banner/, cookie-modal/
-    motion/{fade-up, split-text, count-up, shimmer}
-  lib/
-    tts.functions.ts, chat.functions.ts, lead.functions.ts,
-    shopify.ts, consent.ts (get/set/hook)
-  content/blog/*.md
-  styles.css
+```text
+Browser (UI, i18n) ──> funcții server (TanStack createServerFn, cu autentificare)
+                         │
+                         ├─> DB Lovable Cloud (RLS pe organizație)
+                         ├─> Storage privat (fișiere generate)
+                         └─> Lovable AI Gateway (text + imagine)
+Furnizor de plăți ──webhook semnat──> /api/public/payments/webhook ──> comenzi + drepturi
 ```
 
-## 9. Ordinea de build
+- Interfața nu apelează niciodată direct AI-ul și nu scrie singură comenzi sau credite.
+- Toată logica de business stă în funcții server. Baza de date validează din nou prin RLS și constrângeri.
+- Creditele sunt un registru append-only (`credit_ledger`), iar soldul se calculează din el.
 
-1. Design system (tokens dark+gold, fonturi Fraunces/Inter/Space Grotesk, grain, hairlines).
-2. Layout shell: nav (glass sticky, gold underline), footer complet cu link-uri legale, preloader, smooth scroll, cursor custom.
-3. Landing complet cu toate animațiile + placeholder-uri imagini generate.
-4. Rute secundare (Ce include, Prețuri, Demo, FAQ, Contact, Despre).
-5. Cookie banner + modal + hook `useConsent` + guard GA4.
-6. Pagini legale complete (Termeni, Confidențialitate, Cookies, Retur, ANPC) cu placeholder-uri firmă.
-7. Blog + JSON-LD + sitemap.
-8. ElevenLabs testimoniale (după conectare).
-9. Chat AI widget.
-10. Lead form + Resend + Google Sheets (după conectare).
-11. GA4 conditional load + verificare Playwright.
+## 4. Propunere de pachete (DE APROBAT de proprietar)
 
-## 10. Conectori pe care ți-i cer la momentul potrivit
+Toate prețurile și limitele de mai jos sunt recomandări.
 
-- ElevenLabs (pentru testimoniale audio)
-- Resend (email lead)
-- Google Sheets (log lead-uri) + spreadsheet ID
-- Shopify (când ai magazinul gata — pentru URL-urile de checkout)
-- `VITE_GA_ID` (Google Analytics)
+Plată unică, credite valabile 12 luni. Costuri orientative: 1 credit = 1 text, 1 imagine = 4 credite.
 
-Confirmă și încep cu design system + shell + landing (animațiile luxoase incluse din prima).
+| Pachet | Preț indicativ | Credite | Branduri | Utilizatori | Păstrare fișiere | Suport | Licență |
+|---|---|---|---|---|---|---|---|
+| Launch | 49 USD/EUR | 300 | 1 | 1 | 6 luni | email | comercială, un singur business |
+| Growth | 129 | 1.000 | 3 | 3 | 12 luni | email prioritar | comercială |
+| Agency | 349 | 3.500 | 15 | 10 | 24 luni | prioritar + onboarding | comercială, pentru clienți proprii |
+| Top-up | 19 / 500 credite | — | — | — | — | — | — |
+
+Logica de preț:
+- marjă de cel puțin 70% peste costul AI;
+- prețuri regionale (de exemplu RON/EUR/USD) definite fix pe fiecare preț;
+- fără „nelimitat”;
+- fără promisiuni că fișierele se pot edita în Canva. Livrăm PNG/JPG/PDF și text.
+
+## 5. Planul pe faze (fiecare fază poate fi verificată și anulată separat)
+
+**F0 – Fundație de date și roluri**
+- Tabele: `organizations`, `organization_members`, `user_roles` + `has_role`, `audit_log`, toate cu RLS.
+- Criteriu de acceptare: un utilizator nu poate citi organizația altuia (test SQL/RLS).
+- Rollback: o migrare inversă care șterge doar tabelele noi.
+
+**F1 – Panoul clientului și profilul de business**
+- Rute `/app`, `/app/brands`, `/app/brands/$id`.
+- Tabele `businesses` (categorie, țară, oraș, limbă, fus orar, monedă, ton, public țintă, obiective) și `business_categories` (taxonomie extensibilă, traduceri).
+- Onboarding pe categorie.
+- Teste: validare, RLS, limita de branduri.
+
+**F2 – i18n**
+- Limba interfeței (EN + RO la început), rute cu prefix de limbă, hreflang.
+- Blogul rămâne în RO până la traducere.
+- Aprobare necesară: lista limbilor.
+
+**F3 – Catalog și drepturi (fără plăți)**
+- `products`, `product_prices`, `entitlements`, `credit_ledger`.
+- Admin-ul poate acorda manual pachete.
+- Teste: soldul, expirarea, imposibilitatea soldului negativ.
+
+**F4 – AI Studio text**
+- `generation_jobs`, funcție server care rezervă credite → apelează gateway-ul → decontează, cu rate-limit.
+- Teste: crediteinsuficiente, rambursare automată la eșec.
+
+**F5 – AI Studio imagine + bibliotecă de fișiere**
+- Bucket privat, `assets`, descărcare prin link semnat, job de ștergere la expirarea păstrării.
+
+**F6 – Plăți**
+- Integrarea furnizorului ales (Paddle este deja activat în test), webhook idempotent, `orders`, rambursări.
+- Aprobare necesară: politica de rambursare, numele legal al firmei, prețurile.
+
+**F7 – Panoul de admin**
+- Clienți, branduri, pachete, comenzi, drepturi și consum, joburi AI, fișiere, suport (`support_tickets`), statistici, setări.
+
+**F8 – Repoziționare site public + pagini legale**
+- Copy global, SEO, pagini legale noi.
+- Eliminare Shopify, ElevenLabs și Resend dacă nu mai sunt folosite.
+- Aprobare: textele și publicarea.
+
+Nicio fază nu se publică fără o aprobare separată.
+
+## 6. Primul pas recomandat
+
+F0, limitat la:
+- migrarea pentru `organizations`, `organization_members`, `user_roles`, `has_role` și `audit_log`, cu RLS;
+- teste RLS;
+- fără nicio schimbare vizibilă pentru vizitatori.
+
+Este reversibil cu o singură migrare inversă.
+
+## 7. Decizii care blochează
+
+1. Politica de rambursare: accepți o fereastră de cel puțin 14 zile (cerință Paddle) sau alegem alt furnizor? Blochează F6.
+2. Numele legal al vânzătorului. Blochează F6 și F8.
+3. Limbile de start pentru interfață. Recomandare: EN + RO. Blochează F2.
+
+Presupuneri:
+- moneda de bază este EUR/USD, cu RON ca preț regional;
+- blogul rămâne neschimbat;
+- MCP rămâne doar pentru citirea conținutului public.
+
+## Detalii tehnice
+- Fișiere noi estimate: `src/routes/app/*`, `src/routes/admin/*`, `src/lib/server/*` (funcții server), `src/lib/i18n/*` și migrări în `supabase/migrations/`.
+- Reguli de urmat:
+  - GRANT explicit pe fiecare tabel nou;
+  - nicio cheie străină spre `auth.users`, cu excepția `user_roles`;
+  - roluri doar prin `has_role`;
+  - definițiile planurilor într-o singură sursă, citită și de UI, și de MCP.
