@@ -11,7 +11,7 @@ CREATE TABLE public.organizations (
 
 CREATE TABLE public.organization_members (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  organization_id uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+  organization_id uuid NOT NULL REFERENCES public.organizations(id) ON DELETE RESTRICT,
   user_id uuid NOT NULL,
   role text NOT NULL CHECK (role IN ('owner','editor','viewer')),
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -19,12 +19,15 @@ CREATE TABLE public.organization_members (
 );
 CREATE INDEX organization_members_user_idx ON public.organization_members (user_id);
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.organizations TO authenticated;
+-- No DELETE on organizations in M1: removal will be handled later via archiving.
+GRANT SELECT, INSERT, UPDATE ON public.organizations TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.organization_members TO authenticated;
 GRANT ALL ON public.organizations TO service_role;
 GRANT ALL ON public.organization_members TO service_role;
 REVOKE ALL ON public.organizations FROM anon;
 REVOKE ALL ON public.organization_members FROM anon;
+REVOKE ALL ON public.organizations FROM PUBLIC;
+REVOKE ALL ON public.organization_members FROM PUBLIC;
 
 ALTER TABLE public.organizations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.organization_members ENABLE ROW LEVEL SECURITY;
@@ -65,6 +68,7 @@ BEGIN
   NEW.updated_at := now();
   RETURN NEW;
 END $$;
+REVOKE EXECUTE ON FUNCTION public.organizations_before_update() FROM PUBLIC, anon, authenticated;
 
 -- Only one 'owner' member (the org owner); owner row cannot be changed or removed directly.
 CREATE OR REPLACE FUNCTION public.organization_members_guard()
@@ -103,8 +107,6 @@ CREATE POLICY "Users create organizations they own" ON public.organizations
   FOR INSERT TO authenticated WITH CHECK (owner_id = auth.uid());
 CREATE POLICY "Owners update their organization" ON public.organizations
   FOR UPDATE TO authenticated USING (public.has_org_role(id, 'owner')) WITH CHECK (public.has_org_role(id, 'owner'));
-CREATE POLICY "Owners delete their organization" ON public.organizations
-  FOR DELETE TO authenticated USING (public.has_org_role(id, 'owner'));
 
 -- organization_members policies
 CREATE POLICY "Members read co-members" ON public.organization_members
