@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/.lovable/oauth/consent")({
   staticData: { sitemap: false }, ssr: false,
   validateSearch: (s: Record<string, unknown>) => ({ authorization_id: typeof s['authorization_id'] === "string" ? s['authorization_id'] : "" }),
+  loaderDeps: ({ search }) => ({ authorization_id: search.authorization_id }),
   head: () => agentHead("Acord pentru conectare", "Aprobă sau refuză conectarea unui asistent AI la Restaurant Kit."),
   beforeLoad: async ({ search, location }) => {
     if (!search.authorization_id) throw new Error("Lipsește cererea de autorizare. Reia conectarea din asistent.");
@@ -17,8 +18,8 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     if (error || !data.user) throw redirect({ to: "/login", search: { next } });
     return { accountEmail: data.user.email ?? "Cont autentificat" };
   },
-  loader: async ({ context, search }) => {
-    const { data, error } = await oauth.getAuthorizationDetails(search.authorization_id);
+  loader: async ({ context, deps }) => {
+    const { data, error } = await oauth.getAuthorizationDetails(deps.authorization_id);
     if (error || !data) throw new Error("Cererea a expirat, nu este validă sau serviciul nu răspunde. Reia conectarea din asistent.");
     const immediate = authorizationRedirect(data);
     if (immediate && !data.client) throw redirect({ href: immediate });
